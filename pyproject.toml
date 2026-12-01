@@ -13,6 +13,8 @@ dependencies = []
 dev = ["pytest>=8,<10"]
 # Only for scripts/crsp_data.py fetch. wrds pins pandas<2.3, so use Python 3.11-3.13.
 wrds = ["wrds>=3.1,<4"]
+# Only for eval/run_baselines.py. On macOS, LightGBM also needs OpenMP: brew install libomp.
+baselines = ["numpy>=1.26", "scikit-learn>=1.5,<2", "lightgbm>=4.5,<5"]
 
 [project.scripts]
 forecast-agents = "forecast_agents.cli:main"
