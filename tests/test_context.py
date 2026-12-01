@@ -65,7 +65,7 @@ class ContextTests(unittest.TestCase):
             self.assertEqual(second["text"], content[1000:1030])
             self.assertEqual(second["next_offset"], 1030)
             # Files stay complete for generated code; only the observation is limited.
-            self.assertEqual((root / "data/history.json").read_text(), content)
+            self.assertEqual((root / "data/history.json").read_text(encoding="utf-8"), content)
 
     def test_source_reads_can_be_paged_and_invalid_ranges_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

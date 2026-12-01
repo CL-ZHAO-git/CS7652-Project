@@ -343,6 +343,50 @@ reserved 2015–2024 window unless `--final` is given. Outputs (`summary.md`,
 `summary.json`, per-configuration reports and predictions) contain CRSP-derived
 values and stay under the git-ignored `runs/`.
 
+## Statistical Comparison, Reliability, and Corruptions
+
+**Significance.** `eval/compare_forecasts.py` compares two forecasters on
+identical rows (it refuses rows that differ). Each side is a `test_report.json` or
+a baselines predictions file; `zero` builds the zero-return forecaster. Losses are
+first averaged over stocks within each origin, because same-day forecasts are not
+independent; serial dependence from overlapping horizons is handled with a
+circular moving-block bootstrap (blocks at least as long as the horizon) for 95%
+intervals and a Diebold–Mariano test with Newey–West variance for p-values.
+
+```bash
+python eval/compare_forecasts.py --config configs/crsp_dev_mock.toml \
+    --a single=runs/<pair>/single/test_report.json --b zero
+```
+
+**Catastrophic errors.** A forecast error is catastrophic when it exceeds the
+99th percentile of absolute h-session returns over development origins (through
+`validation_end`), fixed before the test is scored.
+
+**Reliability.** `eval/reliability.py` compares abstention signals for one
+baseline: its volatility risk, the disagreement among all other baseline models,
+and a random control. Thresholds come from validation only, as the quantile for a
+target coverage. Because dropping volatile rows lowers any forecaster's error,
+the headline is relative MAE on the kept rows (MAE divided by the zero forecast's
+MAE on the same rows). Signals are also ranked within each day, since absolute
+levels shift with the market regime and miss the target coverage otherwise.
+
+**Corruptions.** `src/forecast_agents/tasks/corruptions.py` corrupts the prices
+that forecasters see while scoring stays on clean targets. By default only
+sessions after `validation_end` are corrupted, so systems develop on clean data.
+Kinds: `missing` (stale quotes for a run of sessions), `outlier` (one-session
+spikes that revert), `level_shift` (permanent jumps), and `seasonality` (a
+Monday-up/Friday-down return pattern). All are seeded. For baselines:
+
+```bash
+python eval/run_baselines.py --config configs/crsp_dev_mock.toml \
+    --output runs/corrupt-outlier --corrupt "outlier:rate=0.01,severity=0.2"
+```
+
+**Model environment.** `docker/ml.Dockerfile` builds a pinned image with NumPy,
+SciPy, pandas, scikit-learn, statsmodels, and LightGBM:
+`docker build -f docker/ml.Dockerfile -t forecast-ml:2026.11 .`, then set
+`image = "forecast-ml:2026.11"` in `[execution]` for both conditions.
+
 ## Data and Prediction Protocol
 
 Synthetic data use seeded, correlated stock returns and weekday sessions. They
