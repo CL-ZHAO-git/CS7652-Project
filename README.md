@@ -306,6 +306,43 @@ Plans 02 and 03 retain their failed multi outcomes; plan 03 exposed a worker
 package-loading incompatibility and insufficient validation diagnostics. None
 can be resumed, and arms from different protocol versions must not be pooled.
 
+## Non-Agent Baselines
+
+`eval/run_baselines.py` scores the proposal's non-agent baselines on exactly the
+rows an agent submission is scored on (same blocks, origins, labels, and
+`score()`), so results are directly comparable. Install the extra once with
+`python -m pip install -e ".[baselines]"` (on macOS, LightGBM also needs
+`brew install libomp`), then:
+
+```bash
+python eval/run_baselines.py --config configs/crsp_dev_mock.toml --output runs/baselines-dev-01
+```
+
+| Method | What it is | Chosen on |
+|---|---|---|
+| Zero return | Predicts 0 and `prob_up` 0.5 | — |
+| Fixed pipeline | Pooled ridge regression, alpha 100, eight price features; set in advance | — |
+| Best individual model | Best of one default configuration per family | Validation |
+| Grid search | Best of 26 configurations | Validation |
+| Random search | Best of 12 random configurations (seeded) | Validation |
+| Oracle selector | Best of all configurations, after the fact; a reference, not a method | Test |
+
+Families: historical mean, pooled ridge, per-stock autoregression, scikit-learn
+histogram gradient boosting and random forest, and LightGBM. Each predicts the
+return with a regressor and `prob_up` with the classification twin of the same
+learner. Features are 1/5/20/60-session returns, 20-session volatility, and
+equal-weighted market returns; risk is 20-session volatility times
+sqrt(horizon) for every family. Models only receive prices truncated at each fit
+cutoff or origin, and retrain at the same walk-forward cutoffs as agents.
+
+Selection uses relative MAE: MAE divided by the zero-return MAE on the same rows,
+averaged over horizons (below 1 beats zero). Model-selection regret is a method's
+test relative MAE minus the oracle's. `--agent NAME=PATH` adds agent
+`test_report.json` files from the same task to the summary. The script refuses the
+reserved 2015–2024 window unless `--final` is given. Outputs (`summary.md`,
+`summary.json`, per-configuration reports and predictions) contain CRSP-derived
+values and stay under the git-ignored `runs/`.
+
 ## Data and Prediction Protocol
 
 Synthetic data use seeded, correlated stock returns and weekday sessions. They

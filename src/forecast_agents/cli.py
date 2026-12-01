@@ -39,6 +39,25 @@ def _session_index(dates, day):
     return index
 
 
+def prepare_task(data):
+    """Load the configured panel and its chronological task (shared by agents and baselines)."""
+    if data.source == "synthetic":
+        panel = synthetic_panel(data.stocks, data.sessions, data.seed)
+    else:
+        panel = Panel([Bar(**row) for row in json.loads(Path(data.path).read_text(encoding="utf-8"))])
+    if data.train_end:
+        train = _session_index(panel.dates, data.train_end)
+        validation = _session_index(panel.dates, data.validation_end)
+    else:
+        train = data.train_sessions - 1
+        validation = train + data.validation_sessions
+    if validation >= len(panel.dates) - max(data.horizons):
+        raise ValueError("Insufficient data for the requested train/validation/test windows")
+    task = TaskSpec(panel.dates[train], panel.dates[validation], data.horizons,
+                    data.refit, data.validation_stride, data.test_stride)
+    return panel, task
+
+
 def run_experiment(config, output: Path):
     validate_config(config)
     output = output.resolve()
@@ -52,21 +71,7 @@ def run_experiment(config, output: Path):
     _dump(output / "run.json", summary)
     runner = None
     try:
-        data = config.data
-        if data.source == "synthetic":
-            panel = synthetic_panel(data.stocks, data.sessions, data.seed)
-        else:
-            panel = Panel([Bar(**row) for row in json.loads(Path(data.path).read_text(encoding="utf-8"))])
-        if data.train_end:
-            train = _session_index(panel.dates, data.train_end)
-            validation = _session_index(panel.dates, data.validation_end)
-        else:
-            train = data.train_sessions - 1
-            validation = train + data.validation_sessions
-        if validation >= len(panel.dates) - max(data.horizons):
-            raise ValueError("Insufficient data for the requested train/validation/test windows")
-        task = TaskSpec(panel.dates[train], panel.dates[validation], data.horizons,
-                        data.refit, data.validation_stride, data.test_stride)
+        panel, task = prepare_task(config.data)
         folds = [{"fit_cutoff": block.fit_cutoff, "first_origin": block.origins[0],
                   "last_origin": block.origins[-1], "origins": len(block.origins)}
                  for block in panel.blocks(task, "validation")]
@@ -98,7 +103,7 @@ def run_experiment(config, output: Path):
         # The agent tool layer receives a development-only panel, not the full panel.
         development = Panel([Bar(**row) for row in panel.history(task.validation_end)])
         tools = WorkspaceTools(workspace, development, task, executor, budget, events,
-                               config.execution.timeout_seconds, summaries_only=data.source == "json")
+                               config.execution.timeout_seconds, summaries_only=config.data.source == "json")
         runner = AgentRunner(backend, tools, budget, events,
                              llm.max_output_tokens, llm.timeout_seconds, llm.max_context_chars,
                              config.scheduling)
