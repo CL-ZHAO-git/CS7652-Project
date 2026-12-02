@@ -152,7 +152,7 @@ class RuntimeTests(unittest.TestCase):
                 events = EventLog(root / "events.jsonl")
                 tools = WorkspaceTools(root, None, None, None, budget, events)
                 runner = AgentRunner(ScriptedBackend([model_response]), tools, budget, events,
-                                     scheduling=SchedulingConfig(enabled=False))
+                                     scheduling=SchedulingConfig(enabled=False, max_policy_corrections=0))
                 with self.assertRaises(RuntimeError):
                     runner.run_stage("diagnosis", [])
                 self.assertFalse((root / "bad").exists())

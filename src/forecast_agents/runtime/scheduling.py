@@ -16,6 +16,7 @@ class SchedulingConfig:
     finish_only_fraction: float = 0.8
     finish_call_reserve: int = 2
     finish_output_tokens: int = 1024
+    finish_min_output_tokens: int = 256
     input_token_margin: int = 1024
     force_tool_choice: bool = False
     max_policy_corrections: int = 1
@@ -35,9 +36,11 @@ class SchedulingConfig:
         if (type(self.finish_only_fraction) not in (int, float) or
                 not math.isfinite(self.finish_only_fraction) or not 0 < self.finish_only_fraction < 1):
             raise ValueError("finish_only_fraction must be between zero and one")
-        for name in ("finish_call_reserve", "finish_output_tokens", "input_token_margin"):
+        for name in ("finish_call_reserve", "finish_output_tokens", "finish_min_output_tokens", "input_token_margin"):
             if type(getattr(self, name)) is not int or getattr(self, name) < 1:
                 raise ValueError(f"scheduling.{name} must be a positive integer")
+        if self.finish_min_output_tokens > self.finish_output_tokens:
+            raise ValueError("finish_min_output_tokens must not exceed finish_output_tokens")
 
     def share(self, role):
         return 1.0 if role == "single" else getattr(self, role + "_share")
@@ -63,6 +66,7 @@ class StageAllowance:
         self.last_input_tokens = self.last_context_chars = None
         self.finalizing = False
         self.policy_corrections = 0
+        self.essential_calls_remaining = 1
 
     def start(self):
         self.active_since = self.shared.clock()
@@ -104,10 +108,11 @@ class StageAllowance:
                         self.shared.limits.max_llm_calls - self.shared.llm_calls)
         tool_left = min(self.limits.max_tool_calls - self.tool_calls,
                         self.shared.limits.max_tool_calls - self.shared.tool_calls)
-        token_buffer = cfg.finish_call_reserve * ((self.last_input_tokens or 0)
+        reserve = max(cfg.finish_call_reserve, self.essential_calls_remaining)
+        token_buffer = reserve * ((self.last_input_tokens or 0)
                                                 + cfg.input_token_margin + cfg.finish_output_tokens)
         self.finalizing = (self.total_tokens >= self.limits.max_total_tokens * cfg.finish_only_fraction
-                or call_left <= cfg.finish_call_reserve or tool_left <= cfg.finish_call_reserve
+                or call_left <= reserve or tool_left <= reserve
                 or self.remaining_tokens <= token_buffer
                 or self.elapsed_seconds >= self.limits.wall_seconds * cfg.finish_only_fraction)
         return self.finalizing
@@ -151,4 +156,5 @@ class StageAllowance:
         return {"role": self.role, "enforced": self.config.enabled, "limits": asdict(self.limits),
                 "llm_calls": self.llm_calls, "tool_calls": self.tool_calls,
                 "total_tokens": self.total_tokens, "elapsed_seconds": self.elapsed_seconds,
-                "finish_only": self.finalizing, "policy_corrections": self.policy_corrections}
+                "finish_only": self.finalizing, "policy_corrections": self.policy_corrections,
+                "essential_calls_remaining": self.essential_calls_remaining}

@@ -61,9 +61,10 @@ class ModelResponse:
 
 
 class BackendError(RuntimeError):
-    def __init__(self, message: str, usage: Usage | None = None):
+    def __init__(self, message: str, usage: Usage | None = None, *, code="backend_error"):
         super().__init__(message)
         self.usage = usage or Usage()
+        self.code = code
 
 
 class LLMBackend(Protocol):

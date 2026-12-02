@@ -130,6 +130,10 @@ PIPELINE_CONTRACT = '''# Pipeline contract
 Write solution/pipeline.py and any local helpers under solution/.
 
 - fit(history, horizons) -> JSON-serializable model state.
+  All dictionary keys, including nested horizon-model keys, MUST be strings.
+  Use str(h) for both saving and reading models. Workers reject non-string keys
+  rather than allowing JSON to silently change integer keys. Test predict with
+  json.loads(json.dumps(state)), not only the original in-process fit result.
 - predict(history, state, horizons) -> a list of prediction rows.
 - features.py must export features_at(history, origin) -> {symbol: {feature_name:
   finite_number_or_null}}. Include every symbol observed through origin. This
@@ -154,6 +158,7 @@ Write solution/pipeline.py and any local helpers under solution/.
   higher means riskier), abstain (bool), fallback (bool), and prob_up (finite
   probability in [0,1] of the horizon return being strictly positive).
 - Scores include MAE, MSE, RMSE and direction binary cross entropy/accuracy.
+  Return regression labels are numeric close[t+h]/close[t]-1, never binary signs.
   Direction label is 1 if return > 0, otherwise 0 (including exactly zero).
   Learn probabilities using only matured fit labels and development validation;
   a separate classifier is allowed. Never treat the return forecast or risk as
@@ -176,6 +181,42 @@ Write solution/pipeline.py and any local helpers under solution/.
   prediction/schema checks. It is not a statistical guarantee or exhaustive proof.
   Keep audit scripts/reports outside solution/ so evidence does not alter candidate
   sources after validation. Changes require revalidation and reauditing.
+- Call benchmark_fit immediately after writing a minimal pipeline: it times fit on the longest
+  development training prefix (validation_end for walk-forward, train_end for
+  fixed-fit) in the same executor and per-job deadline. It returns only counts,
+  hash and timing, never fitted state or raw output. It also transports fitted
+  state through JSON into a fresh predict worker and checks all output rows.
+  Both fit and predict must pass; a caught training exception followed by broken
+  predict cannot pass this smoke check. Repair code while work is still allowed.
+  Model fitting must leave
+  margin for larger future prefixes: cap training origins/lookback or use efficient
+  feature computation/estimators instead of repeated full-history Python loops.
+  Successful current-source benchmark is required before completed; edits
+  invalidate it. A benchmark near 50% of the job deadline warrants optimization;
+  passing it is not a guarantee of future runtime. Check task.json execution_limits.
+- Closing stages expose only their next pending benchmark/validation/audit plus
+  finish_stage with revise/rejected. completed is offered only when required
+  checks are current; missing/failed benchmarks allow honest revision/rejection.
+  Once ready, only finish_stage is offered. Essential-call reserves account for
+  these remaining checks without increasing global or per-role budgets.
+  A failed validation on unchanged source removes validation from closing tools;
+  request revision or reject. During normal work, repair source and rerun the
+  benchmark and validation. Old failure evidence is explicitly marked stale after edits.
+- Modeling completed requires current-source validation. Controller handoffs bind
+  validation evidence to the source hash. read_validation_summary marks old scores
+  current_source=false after edits. Final auditing/single completed also requires
+  a review object with return_target, direction_target, validation_assessment and
+  accept_warnings. Inspect actual label code/checks; these review statements are
+  agent attestations, not automated proof. Controller validation flags all-row MAE
+  above twice zero or the best prior successful validation on the same samples.
+  Explain explicit acceptance of those warnings, or revise/reject. Beating zero
+  is not required for completion; retain poor outcomes in experimental results.
+  If all raw forecasts for a validation horizon are exactly 0 with prob_up=0.5,
+  constant_output_warnings flags an uninformative baseline or possible broken
+  state/default path. Inspect JSON transport and model lookup. Final completion
+  requires accept_warnings=true and constant_output_explanation stating whether
+  this is intentional baseline selection or an acknowledged limitation. This
+  warning is not proof of a bug; an intentional zero baseline remains allowed.
 - Each fit/predict call runs in a fresh workspace. Persist learned state through
   the returned JSON state. Do not depend on fit-time files or Python globals.
 - Local helpers support both absolute imports (from features import ...) and

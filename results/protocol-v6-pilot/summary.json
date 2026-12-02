@@ -1,0 +1,755 @@
+{
+  "schema_version": 1,
+  "experiment": "crsp-paired-15-protocol-v6-pilot",
+  "review_date_local": "2026-12-02",
+  "status": "completed_with_failures",
+  "scope": "Three fresh paired v6 repetitions; acceptance14 and earlier protocol versions are excluded.",
+  "task": {
+    "universe_size": 30,
+    "horizons_sessions": [
+      1,
+      3,
+      5
+    ],
+    "train_end": "2007-12-31",
+    "validation_years": [
+      2008,
+      2011
+    ],
+    "test_years": [
+      2012,
+      2014
+    ],
+    "reserved_years": [
+      2015,
+      2024
+    ],
+    "test_origins": 749,
+    "test_rows_per_horizon": 22470,
+    "refit": "year"
+  },
+  "model": {
+    "backend": "openai_compatible",
+    "name": "deepseek-flash",
+    "thinking": "disabled"
+  },
+  "primary_metric": "Mean over 1/3/5-session horizons of all-row MAE / same-row zero MAE; zero=1, lower better.",
+  "direction_convention": {
+    "positive_label": "return > 0",
+    "up_threshold": "prob_up >= 0.5",
+    "cross_entropy": "Natural log; probabilities clipped to [1e-15, 1-1e-15].",
+    "half_probability_accuracy": "Constant p=0.5 is always-up under this threshold."
+  },
+  "execution": {
+    "mode": "docker",
+    "cpus": 1.0,
+    "memory_mb": 1024,
+    "timeout_seconds": 120,
+    "evaluation_wall_seconds": 3600
+  },
+  "provenance": {
+    "protocol_sha256": "0de91a58dad0494e9f8456b6795f69e861ac43d04ef40dcf9424c7051fb1c647",
+    "framework_sha256": "3769259d720d4a4c8f829964fc9845319e21e080337734d3c1a03211706b55a3",
+    "driver_sha256": "31ae76b23cf13efa97ebc3cdac270f2d2e422f7332fe2880827b3ea1cd92ff81",
+    "execution_config_sha256": "9d218a4ae284e5b957b9c19071bfab15e93b50d7c331417d776e591049185a4a",
+    "dataset_sha256": "ff8d078c3cff1748e17753f527934bce83f3fbc7faed3476e152ccd047cc8a4d",
+    "image_id": "sha256:9bb821fbc7def8e4e53595ddc892d750c830256966c2f467a28a06cfdc4ca78a",
+    "local_review_sha256": "fad0460e5d3e0fa9bfac0cef325c276ce273251006b2b4a0fbaad3e0a9235fe3"
+  },
+  "summary": {
+    "single": {
+      "attempted": 3,
+      "completed": 3,
+      "failed": 0,
+      "completion_rate": 1.0,
+      "conditional_mean_relative_mae": 1.0008657427373868,
+      "conditional_sample_sd": 0.007075907390173854,
+      "all_attempt_tokens": 354778,
+      "all_attempt_llm_calls": 40,
+      "all_attempt_tool_calls": 47,
+      "completed_attempt_tokens": 354778
+    },
+    "multi": {
+      "attempted": 3,
+      "completed": 1,
+      "failed": 2,
+      "completion_rate": 0.3333333333333333,
+      "conditional_mean_relative_mae": 1.0120348693292391,
+      "conditional_sample_sd": null,
+      "all_attempt_tokens": 577956,
+      "all_attempt_llm_calls": 68,
+      "all_attempt_tool_calls": 83,
+      "completed_attempt_tokens": 330301
+    }
+  },
+  "complete_pairs": [
+    {
+      "repetition": 1,
+      "multi_minus_single_relative_mae": 0.006876604682436005,
+      "token_ratio_multi_over_single": 2.7816226504075994
+    }
+  ],
+  "runs": [
+    {
+      "repetition": 1,
+      "mode": "single",
+      "status": "completed",
+      "error": null,
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 14,
+        "tool_calls": 15,
+        "total_tokens": 118744,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 209.29715456900158
+      },
+      "stage_budgets": {
+        "single": {
+          "role": "single",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 80,
+            "max_total_tokens": 600000,
+            "max_tool_calls": 240,
+            "wall_seconds": 7200.0
+          },
+          "llm_calls": 14,
+          "tool_calls": 15,
+          "total_tokens": 118744,
+          "elapsed_seconds": 208.97920021400205,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": 1.0051582646468031,
+      "metrics": {
+        "1": {
+          "mae": 0.008560473950475848,
+          "mse": 0.0001458488354708006,
+          "zero_mae": 0.008541989007565644,
+          "zero_mse": 0.00014516255422194037,
+          "relative_mae": 1.002164009213057,
+          "cross_entropy": 0.692714102763548,
+          "direction_accuracy": 0.5118825100133512,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.522340898976413
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "3": {
+          "mae": 0.0152153866036945,
+          "mse": 0.00043850929983696446,
+          "zero_mae": 0.015129702305687137,
+          "zero_mse": 0.0004359163462799329,
+          "relative_mae": 1.0056633168502698,
+          "cross_entropy": 0.6921884606779471,
+          "direction_accuracy": 0.5146862483311081,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5634178905206942
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "5": {
+          "mae": 0.01999471347922722,
+          "mse": 0.0007227263853057251,
+          "zero_mae": 0.019842965041486384,
+          "zero_mse": 0.0007162296900346243,
+          "relative_mae": 1.0076474678770824,
+          "cross_entropy": 0.6914634287103085,
+          "direction_accuracy": 0.5205607476635514,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5823319982198487
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        }
+      },
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [],
+      "candidate_hash": "8ed80c24f37d1f579d797a9aa3021ff7704d86daa2c3fb270327e9f5a472276b",
+      "test_evaluation_seconds": 398.93304776900186,
+      "submission_imports": [
+        "features",
+        "json",
+        "math"
+      ]
+    },
+    {
+      "repetition": 1,
+      "mode": "multi",
+      "status": "completed",
+      "error": null,
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 34,
+        "tool_calls": 42,
+        "total_tokens": 330301,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 213.23410341000272
+      },
+      "stage_budgets": {
+        "diagnosis": {
+          "role": "diagnosis",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 8,
+          "tool_calls": 10,
+          "total_tokens": 54487,
+          "elapsed_seconds": 24.182764051998674,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        },
+        "features": {
+          "role": "features",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 6,
+          "tool_calls": 8,
+          "total_tokens": 43624,
+          "elapsed_seconds": 20.814166381001996,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        },
+        "modeling": {
+          "role": "modeling",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 36,
+            "max_total_tokens": 270000,
+            "max_tool_calls": 108,
+            "wall_seconds": 3240.0
+          },
+          "llm_calls": 9,
+          "tool_calls": 11,
+          "total_tokens": 101490,
+          "elapsed_seconds": 148.29412366100587,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        },
+        "auditing": {
+          "role": "auditing",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 20,
+            "max_total_tokens": 150000,
+            "max_tool_calls": 60,
+            "wall_seconds": 1800.0
+          },
+          "llm_calls": 11,
+          "tool_calls": 13,
+          "total_tokens": 130700,
+          "elapsed_seconds": 19.616364857000008,
+          "finish_only": true,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": 1.0120348693292391,
+      "metrics": {
+        "1": {
+          "mae": 0.00865975004013026,
+          "mse": 0.00014804588601701458,
+          "zero_mae": 0.008541989007565644,
+          "zero_mse": 0.00014516255422194037,
+          "relative_mae": 1.0137861372170245,
+          "cross_entropy": 0.6941703704791287,
+          "direction_accuracy": 0.4931909212283044,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.522340898976413
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "3": {
+          "mae": 0.015395469850169501,
+          "mse": 0.0004466479444534904,
+          "zero_mae": 0.015129702305687137,
+          "zero_mse": 0.0004359163462799329,
+          "relative_mae": 1.017565946712809,
+          "cross_entropy": 0.6903676838459902,
+          "direction_accuracy": 0.5488206497552292,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5634178905206942
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "5": {
+          "mae": 0.019937269210225803,
+          "mse": 0.0007207921495100916,
+          "zero_mae": 0.019842965041486384,
+          "zero_mse": 0.0007162296900346243,
+          "relative_mae": 1.004752524057884,
+          "cross_entropy": 0.6851614433032234,
+          "direction_accuracy": 0.571562082777036,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5823319982198487
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        }
+      },
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [],
+      "candidate_hash": "d7086405c559eb9ff7397fe9749024ea90ad61838dc0ee52549a2ef3dee89165",
+      "test_evaluation_seconds": 365.0460718049944,
+      "submission_imports": [
+        "__future__",
+        "features",
+        "json",
+        "math"
+      ]
+    },
+    {
+      "repetition": 2,
+      "mode": "multi",
+      "status": "failed",
+      "error": "Revision target features is already finish-only; code work cannot reopen",
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 16,
+        "tool_calls": 19,
+        "total_tokens": 110064,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 48.30249450200063
+      },
+      "stage_budgets": {
+        "diagnosis": {
+          "role": "diagnosis",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 6,
+          "tool_calls": 8,
+          "total_tokens": 35528,
+          "elapsed_seconds": 19.521720549004385,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        },
+        "features": {
+          "role": "features",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 10,
+          "tool_calls": 11,
+          "total_tokens": 74536,
+          "elapsed_seconds": 28.45915461199911,
+          "finish_only": true,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": null,
+      "metrics": null,
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [],
+      "failure_stage": "features",
+      "final_status": "revise",
+      "revision_target": "features"
+    },
+    {
+      "repetition": 2,
+      "mode": "single",
+      "status": "completed",
+      "error": null,
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 15,
+        "tool_calls": 17,
+        "total_tokens": 120627,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 179.7842820559963
+      },
+      "stage_budgets": {
+        "single": {
+          "role": "single",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 80,
+            "max_total_tokens": 600000,
+            "max_tool_calls": 240,
+            "wall_seconds": 7200.0
+          },
+          "llm_calls": 15,
+          "tool_calls": 17,
+          "total_tokens": 120627,
+          "elapsed_seconds": 179.46686921500077,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": 1.0047402090757227,
+      "metrics": {
+        "1": {
+          "mae": 0.00856604623972131,
+          "mse": 0.00014588925088772846,
+          "zero_mae": 0.008541989007565644,
+          "zero_mse": 0.00014516255422194037,
+          "relative_mae": 1.0028163501655596,
+          "cross_entropy": 0.6927784676593994,
+          "direction_accuracy": 0.5120605251446373,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.522340898976413
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "3": {
+          "mae": 0.015213343113947939,
+          "mse": 0.00043814385404614223,
+          "zero_mae": 0.015129702305687137,
+          "zero_mse": 0.0004359163462799329,
+          "relative_mae": 1.0055282520812958,
+          "cross_entropy": 0.6905684645370715,
+          "direction_accuracy": 0.532309746328438,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5634178905206942
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "5": {
+          "mae": 0.019959562799753635,
+          "mse": 0.0007210439615531717,
+          "zero_mae": 0.019842965041486384,
+          "zero_mse": 0.0007162296900346243,
+          "relative_mae": 1.005876024980313,
+          "cross_entropy": 0.6903988170165348,
+          "direction_accuracy": 0.5348909657320873,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5823319982198487
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        }
+      },
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [],
+      "candidate_hash": "d2949edc6303a3dd5f1d4901e58eedec905001f4d094dd38cb97ed0019eac5ea",
+      "test_evaluation_seconds": 348.1741458949982,
+      "submission_imports": [
+        "features",
+        "json",
+        "math"
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "single",
+      "status": "completed",
+      "error": null,
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 11,
+        "tool_calls": 15,
+        "total_tokens": 115407,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 207.83997543000442
+      },
+      "stage_budgets": {
+        "single": {
+          "role": "single",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 80,
+            "max_total_tokens": 600000,
+            "max_tool_calls": 240,
+            "wall_seconds": 7200.0
+          },
+          "llm_calls": 11,
+          "tool_calls": 15,
+          "total_tokens": 115407,
+          "elapsed_seconds": 207.52370734600117,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": 0.992698754489635,
+      "metrics": {
+        "1": {
+          "mae": 0.008539553533743093,
+          "mse": 0.00014515388846153657,
+          "zero_mae": 0.008541989007565644,
+          "zero_mse": 0.00014516255422194037,
+          "relative_mae": 0.9997148821169878,
+          "cross_entropy": 0.6924279442967203,
+          "direction_accuracy": 0.5210057854917668,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.522340898976413
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "3": {
+          "mae": 0.015018354874963379,
+          "mse": 0.00043153080914383615,
+          "zero_mae": 0.015129702305687137,
+          "zero_mse": 0.0004359163462799329,
+          "relative_mae": 0.9926404744472795,
+          "cross_entropy": 0.6865186750097008,
+          "direction_accuracy": 0.5594570538495772,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5634178905206942
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        },
+        "5": {
+          "mae": 0.019560022355671808,
+          "mse": 0.0007024437087376337,
+          "zero_mae": 0.019842965041486384,
+          "zero_mse": 0.0007162296900346243,
+          "relative_mae": 0.9857409069046376,
+          "cross_entropy": 0.6822702343051693,
+          "direction_accuracy": 0.5778816199376947,
+          "count": 22470,
+          "coverage": 1.0,
+          "fallback_rate": 0.0,
+          "half_probability_baseline": {
+            "count": 22470,
+            "probability_count": 22470,
+            "cross_entropy": 0.6931471805600896,
+            "accuracy": 0.5823319982198487
+          },
+          "zero_prediction_count": 0,
+          "half_probability_count": 0,
+          "unique_predictions": 22470,
+          "unique_probabilities": 22470
+        }
+      },
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [
+        "fit"
+      ],
+      "candidate_hash": "2441f8d1ada080a36f96d57e40f94264a626c6e3f2d5d60bbe93da4dd49bb0b3",
+      "test_evaluation_seconds": 536.4799728979997,
+      "submission_imports": [
+        "features",
+        "math",
+        "numpy"
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "multi",
+      "status": "failed",
+      "error": "Revision target features is already finish-only; code work cannot reopen",
+      "budget": {
+        "limits": {
+          "max_llm_calls": 80,
+          "max_total_tokens": 600000,
+          "max_tool_calls": 240,
+          "wall_seconds": 7200
+        },
+        "llm_calls": 18,
+        "tool_calls": 22,
+        "total_tokens": 137591,
+        "unknown_usage_calls": 0,
+        "elapsed_seconds": 64.97497573999863
+      },
+      "stage_budgets": {
+        "diagnosis": {
+          "role": "diagnosis",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 8,
+          "tool_calls": 10,
+          "total_tokens": 56563,
+          "elapsed_seconds": 27.697125942999264,
+          "finish_only": false,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        },
+        "features": {
+          "role": "features",
+          "enforced": true,
+          "limits": {
+            "max_llm_calls": 12,
+            "max_total_tokens": 90000,
+            "max_tool_calls": 36,
+            "wall_seconds": 1080.0
+          },
+          "llm_calls": 10,
+          "tool_calls": 12,
+          "total_tokens": 81028,
+          "elapsed_seconds": 36.96287268299784,
+          "finish_only": true,
+          "policy_corrections": 0,
+          "essential_calls_remaining": 1
+        }
+      },
+      "mean_relative_mae": null,
+      "metrics": null,
+      "corrections": 0,
+      "model_errors": 0,
+      "execution_failure_operations": [],
+      "failure_stage": "features",
+      "final_status": "revise",
+      "revision_target": "features"
+    }
+  ],
+  "verification": {
+    "method": "Saved-row metric recomputation and static source/event inspection. No API calls, candidate execution, repairs or original-artifact modifications.",
+    "checks_passed": 80,
+    "all_checks_passed": true,
+    "original_artifacts_unchanged": true
+  },
+  "limitations": [
+    "Forecast metrics are conditional on completion; only repetition 1 is a complete pair.",
+    "Failed attempts count toward completion rates and resource totals, with forecasting metrics null.",
+    "No significance or general architecture-superiority claim is supported.",
+    "Token totals are not API billing estimates.",
+    "Shareable export contains aggregate results only; restricted raw observations and predictions remain local."
+  ]
+}

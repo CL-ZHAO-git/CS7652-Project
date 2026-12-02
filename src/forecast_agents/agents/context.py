@@ -78,7 +78,7 @@ def working_state(history):
                                 "stdout_truncated": len(result.get("stdout", "")) > 1000 or result.get("stdout_truncated", False),
                                 "stderr_truncated": len(result.get("stderr", "")) > 500 or result.get("stderr_truncated", False)}
         elif call.name == "validate_candidate":
-            validation = {k: result[k] for k in ("report", "candidate_hash", "metrics", "is_error", "error",
+            validation = {k: result[k] for k in ("report", "candidate_hash", "current_source", "validation_review", "metrics", "is_error", "error",
                           "error_type", "locations", "diagnostic_code", "operand_types", "missing_key", "hint", "operation") if k in result}
             validation["at_write_revision"] = revision
         elif call.name == "describe_data" and not result.get("is_error"):
@@ -97,24 +97,46 @@ def working_state(history):
             "latest_validation_result": validation}
 
 
-def finalization_context(history, notice, candidate_hash):
-    """Small decision-only view, used only after current-source controller checks.
+def finalization_context(history, notice, candidate_hash, validation=None, completion=None, handoffs=()):
+    """Small closing view with authoritative pending or completed check state.
 
     Drops source text and past exchanges, never claims that the agent reviewed an
     entire source file. Explicit finish_stage and its hash gate remain required.
     """
     state = working_state(history)
-    evidence = {"validated_and_fixed_audited_candidate_hash": candidate_hash,
-                "controller_checks_passed_on_current_source": True,
+    evidence = {"validation_candidate_hash": candidate_hash,
+                "completion": completion,
                 "audit_scope": "Sampled development causality, schema and repeatability; not exhaustive proof or statistical superiority",
                 "source_page_observations": [{k: page[k] for k in ("path", "offset", "truncated")}
                                              for page in state["cached_file_previews"]
                                              if page["path"].casefold() not in PROTOCOL_FILES],
-                "recent_file_reads": state["recent_file_reads"]}
-    message = Message("user", "Final decision only: the controller verified the unchanged validated/audited hash below. "
-                      "Call finish_stage alone, with concise evidence and limitations, or reject/request revision "
-                      "if you cannot accept the candidate. No new checks or edits are available. Partial source pages "
+                "recent_file_reads": state["recent_file_reads"],
+                "data_description": state["data_description"],
+                "recent_executions": [{k: v for k, v in item.items()
+                                       if k not in {"stdout_preview", "stderr_preview"}}
+                                      for item in state["recent_executions"]],
+                "stage_handoffs": [{"role": h.get("role"), "status": h.get("status"),
+                                    "findings": [str(v)[:300] for v in h.get("findings", [])[:2]]}
+                                   for h in handoffs[-4:]]}
+    # A compact view must still tell the model why its previous attempt failed.
+    for message in reversed(history):
+        if message.role == "tool" and message.is_error:
+            result = json.loads(message.text)
+            evidence["latest_tool_error"] = {k: result[k] for k in ("error", "error_type", "allowed_tools") if k in result}
+            break
+    if validation is not None:
+        evidence["validation"] = {k: validation[k] for k in ("candidate_hash", "current_source", "metrics", "validation_review")
+                                  if k in validation}
+    message = Message("user", "Closing phase: follow the controller completion state and the CURRENT offered next_tool. "
+                      "Pending checks have NOT passed. Only when completion.can_complete=true may you finish_stage completed; "
+                      "otherwise call the offered check, or finish_stage alone with revise/rejected. "
+                      "No source reads, optional experiments or edits are available. Partial source pages "
                       "do not establish a full-code review; do not claim it or infer forecasting superiority. "
+                      "Completion requires review.return_target, review.direction_target and review.validation_assessment "
+                      "from actual code/check evidence, plus review.accept_warnings. Structural checks are not a target "
+                      "semantic check. Explicitly explain acceptance of severe validation warnings or revise/reject. "
+                      "Constant-output warnings require review.constant_output_explanation and accept_warnings=true; "
+                      "an intentional zero baseline is allowed, but useful learned prediction is not established. "
                       "No final test scores are available.\n" + json.dumps(evidence))
     view = (history[0], notice, message)
     return view, {"context_chars": context_size(view), "finalization_only": True,

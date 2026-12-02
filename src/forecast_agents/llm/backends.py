@@ -106,7 +106,15 @@ class OpenAICompatibleBackend:
         usage = Usage(usage_raw.get("prompt_tokens"), usage_raw.get("completion_tokens"), raw=usage_raw)
         try:
             choice = raw["choices"][0]
+            reason = {"stop": "end", "tool_calls": "tool_calls", "length": "length",
+                      "content_filter": "refusal"}.get(choice["finish_reason"], "unsupported")
+            # A partial tool argument is often invalid JSON. Classify truncation
+            # first and discard the entire batch, including apparently valid calls.
+            if reason not in {"end", "tool_calls"}:
+                return ModelResponse(Message("assistant"), reason, usage, raw.get("id"))
             original = choice["message"]
+            if original.get("refusal"):
+                return ModelResponse(Message("assistant"), "refusal", usage, raw.get("id"))
             calls = _calls([
                 ToolCall(c["id"], c["function"]["name"], json.loads(c["function"]["arguments"]))
                 for c in original.get("tool_calls", [])
@@ -114,14 +122,14 @@ class OpenAICompatibleBackend:
             text = original.get("content") or ""
             if not isinstance(text, str):
                 raise ValueError("Only text and function calls are supported")
-            reason = {"stop": "end", "tool_calls": "tool_calls", "length": "length",
-                      "content_filter": "refusal"}.get(choice["finish_reason"], "unsupported")
-            if original.get("refusal"):
-                reason = "refusal"
             return ModelResponse(Message("assistant", text, calls,
                                          native={self.name: original}), reason, usage, raw.get("id"))
+        except json.JSONDecodeError:
+            raise BackendError("Invalid JSON in chat-completion tool arguments; no tools executed",
+                               usage, code="invalid_tool_arguments") from None
         except (KeyError, IndexError, TypeError, ValueError):
-            raise BackendError("Malformed or unsupported chat-completion response", usage) from None
+            raise BackendError("Malformed or unsupported chat-completion response; no tools executed",
+                               usage, code="invalid_response_schema") from None
 
 
 class AnthropicBackend:
@@ -174,14 +182,17 @@ class AnthropicBackend:
             input_tokens += u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
         usage = Usage(input_tokens, u.get("output_tokens"), raw=u)
         try:
+            reason = {"tool_use": "tool_calls", "end_turn": "end", "max_tokens": "length",
+                      "refusal": "refusal"}.get(raw["stop_reason"], "unsupported")
+            if reason not in {"end", "tool_calls"}:
+                return ModelResponse(Message("assistant"), reason, usage, raw.get("id"))
             blocks = raw["content"]
             calls = _calls([ToolCall(b["id"], b["name"], b["input"])
                             for b in blocks if b["type"] == "tool_use"])
             text = "\n".join(b["text"] for b in blocks if b["type"] == "text")
-            reason = {"tool_use": "tool_calls", "end_turn": "end", "max_tokens": "length",
-                      "refusal": "refusal"}.get(raw["stop_reason"], "unsupported")
             return ModelResponse(Message("assistant", text, calls,
                                          native={self.name: {"content": blocks}}),
                                  reason, usage, raw.get("id"))
         except (KeyError, TypeError, ValueError):
-            raise BackendError("Malformed or unsupported Anthropic response", usage) from None
+            raise BackendError("Malformed or unsupported Anthropic response", usage,
+                               code="invalid_response_schema") from None

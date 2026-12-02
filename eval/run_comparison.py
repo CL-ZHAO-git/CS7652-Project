@@ -10,6 +10,7 @@ import json
 import shutil
 import subprocess
 import sys
+import threading
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,45 @@ LAUNCH = ("import sys; sys.path.insert(0,sys.argv.pop(1)); "
 
 def dump(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def run_with_progress(command, destination, mode):
+    """Keep child output captured while showing controller-only scoring progress."""
+    stop = threading.Event()
+    last = None
+
+    def publish():
+        nonlocal last
+        try:
+            info = json.loads((destination / "evaluation_progress.json").read_text())
+            phase = info["phase"]
+            if phase not in {"fit", "predict", "completed"}:
+                return
+            values = tuple(info[k] for k in ("block", "blocks", "origins_done", "origins_total"))
+            if any(type(v) is not int or v < 0 for v in values):
+                return
+            token = (phase, *values)
+            if token != last:
+                block, blocks, done, total = values
+                print(f"Local evaluation {mode}: {phase}, block {block}/{blocks}, origins {done}/{total}",
+                      file=sys.stderr, flush=True)
+                last = token
+        except (OSError, ValueError, KeyError, TypeError):
+            # The child may not have reached scoring, or may be rewriting JSON.
+            pass
+
+    def watch():
+        while not stop.wait(1):
+            publish()
+
+    watcher = threading.Thread(target=watch, daemon=True)
+    watcher.start()
+    try:
+        return subprocess.run(command, capture_output=True, text=True)
+    finally:
+        stop.set()
+        watcher.join()
+        publish()
 
 
 def prepare(config_path, output, repetitions):
@@ -117,7 +157,7 @@ def execute(output, key_file=None):
                     state["runs"].append(entry)
                     dump(output / "comparison.json", state)
                     print(f"Starting repetition {repetition}/{len(protocol['orders'])}: {mode}", file=sys.stderr, flush=True)
-                    completed = subprocess.run(command, capture_output=True, text=True)
+                    completed = run_with_progress(command, destination, mode)
                     destination.mkdir(parents=True, exist_ok=True)
                     dump(destination / "controller_console.json", {"stdout": completed.stdout, "stderr": completed.stderr})
                     summary_path = destination / "run.json"

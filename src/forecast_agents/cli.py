@@ -81,7 +81,11 @@ def run_experiment(config, output: Path):
         _dump(workspace / "data/history.json", panel.history(task.validation_end))
         # Agents learn the protocol and their validation folds, never the test dates.
         _dump(workspace / "task.json", {**asdict(task), "protocol": task.protocol,
-                                      "stock_pool": list(panel.symbols), "validation_folds": folds})
+                                      "stock_pool": list(panel.symbols), "validation_folds": folds,
+                                      "execution_limits": {"mode": config.execution.mode,
+                                                           "cpus": config.execution.cpus,
+                                                           "memory_mb": config.execution.memory_mb,
+                                                           "job_timeout_seconds": config.execution.timeout_seconds}})
         _write(workspace / "PIPELINE_CONTRACT.md", PIPELINE_CONTRACT)
         # Kept outside every container mount. Docker never receives this directory.
         private = output / "private"
@@ -119,9 +123,17 @@ def run_experiment(config, output: Path):
         summary["candidate_hash"] = candidate_hash
         events.emit("submission_frozen", candidate_hash=candidate_hash)
         # Final execution has its own common, recorded evaluation budget. No live LLM.
+        summary.update(status="evaluating", budget=summary["agent_budget"],
+                       stage_budgets=runner.stage_budgets())
+        _dump(output / "run.json", summary)
+
+        def evaluation_progress(info):
+            _dump(output / "evaluation_progress.json", info)
+            events.emit("evaluation_progress", **info)
+
         report = evaluate(panel, task, output / "submission", executor, "test",
                           config.execution.timeout_seconds, config.execution.evaluation_wall_seconds,
-                          require_prob_up=True)
+                          require_prob_up=True, progress=evaluation_progress)
         _dump(output / "test_report.json", report)
         _dump(output / "baseline_report.json", zero_baseline(panel, task, "test"))
         summary.update(status="completed", metrics=summary_metrics(report["metrics"]),

@@ -28,7 +28,11 @@ class RecordingBackend:
 
 def finish(status="completed", next_role=""):
     return ToolCall("done", "finish_stage", {"status": status, "artifacts": [],
-                    "findings": ["Fixture evidence"], "recommendations": [], "next_role": next_role})
+                    "findings": ["Fixture evidence"], "recommendations": [], "next_role": next_role,
+                    "review": {"return_target": "Fixture uses numeric forward returns in fit.",
+                               "direction_target": "Fixture separately uses return > 0 for direction.",
+                               "validation_assessment": "Accept fixture development evidence with stated limitations.",
+                               "accept_warnings": False}})
 
 
 def response(*calls, usage=Usage(100, 1)):
@@ -42,6 +46,10 @@ class SchedulingTests(unittest.TestCase):
         runner.tools.execute("write_file", {"path": "solution/pipeline.py", "content": ZERO_CODE})
         digest = freeze_solution(root / "solution", root / "snapshot")
         runner.tools.last_validation_hash = runner.tools.last_audit_hash = digest
+        runner.tools.last_benchmark_hash = digest
+        runner.tools.last_benchmark_summary = {"candidate_hash": digest, "passed": True}
+        runner.tools.last_validation_summary = {"candidate_hash": digest, "metrics": {},
+                                               "validation_review": {"severe_warnings": []}}
         # Reproduce the historical audit-end ledger: only 7,281 role tokens left.
         stage = runner.allowance("auditing")
         stage.total_tokens, shared.total_tokens = 142719, 459015
@@ -170,6 +178,10 @@ class SchedulingTests(unittest.TestCase):
             backend = RecordingBackend([response(finish(), ToolCall("bad", "write_file", {"path": "bad.py", "content": "x"}))])
             shared = self.budget()
             runner = self.runner(root, backend, shared, SchedulingConfig(max_policy_corrections=0))
+            runner.tools.execute("write_file", {"path": "solution/pipeline.py", "content": ZERO_CODE})
+            digest = freeze_solution(root / "solution", root / "snapshot")
+            runner.tools.last_benchmark_hash = digest
+            runner.tools.last_benchmark_summary = {"candidate_hash": digest, "passed": True}
             shared.llm_calls = runner.allowance("modeling").llm_calls = 34
             with self.assertRaisesRegex(StageBudgetExceeded, "finish-only"):
                 runner.run_stage("modeling", [])
@@ -279,9 +291,13 @@ class SchedulingTests(unittest.TestCase):
             self.assertEqual(shared.total_tokens, 202)
             self.assertEqual(shared.tool_calls, 3)  # two rejected attempts plus handoff
             self.assertEqual([r.tool_choice for r in backend.requests], ["finish_stage", "finish_stage"])
-            feedback = [m for m in backend.requests[1].messages if m.role == "tool"]
+            # Compact closure omits whole exchanges, while the full history
+            # retains matching error results for every blocked call.
+            feedback = [m for m in runner.histories['features']
+                        if m.role == "tool" and m.tool_call_id in {"r1", "r2"}]
             self.assertEqual([m.tool_call_id for m in feedback], ["r1", "r2"])
             self.assertTrue(all(json.loads(m.text)["policy_blocked"] for m in feedback))
+            self.assertIn('Only the offered closing tools', '\n'.join(m.text for m in backend.requests[1].messages))
 
     def test_second_policy_violation_fails_without_executing_either_batch(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -341,6 +357,11 @@ class SchedulingTests(unittest.TestCase):
             ])
             shared = self.budget()
             runner = self.runner(root, backend, shared, SchedulingConfig(force_tool_choice=True))
+            runner.tools.execute("write_file", {"path": "solution/pipeline.py", "content": ZERO_CODE})
+            digest = freeze_solution(root / "solution", root / "snapshot")
+            runner.tools.last_validation_hash = runner.tools.last_benchmark_hash = digest
+            runner.tools.last_validation_summary = {"candidate_hash": digest, "metrics": {}}
+            runner.tools.last_benchmark_summary = {"candidate_hash": digest, "passed": True}
             shared.llm_calls = runner.allowance("auditing").llm_calls = 18
             runner.run_stage("auditing", [])
             self.assertIn("audit_candidate", {t["name"] for t in backend.requests[1].tools})

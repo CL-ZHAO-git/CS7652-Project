@@ -6,6 +6,8 @@ stocks and predicts each stock's next **1, 3, and 5 trading-session cumulative
 returns**. See [PROJECT_DESIGN.md](PROJECT_DESIGN.md) for the research decisions.
 For the current team handoff, verified progress, and prioritized next steps, see
 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+For the frozen v6 pilot's findings and shareable aggregate results, see
+[Preliminary Experimental Findings](results/protocol-v6-pilot/FINDINGS.md).
 
 ## Implemented Scope
 
@@ -14,7 +16,8 @@ For the current team handoff, verified progress, and prioritized next steps, see
 - Provider-independent messages, tool calls, usage records, and stop reasons.
   Adapters: OpenAI-compatible Chat Completions and Anthropic Messages.
 - File tools, bounded synchronous Python execution, historical validation, and
-  explicit stage completion. No implicit model/provider fallback or API retries.
+  explicit stage completion. No implicit model/provider fallback. Protocol
+  corrections are explicit, bounded and charged to the same budget.
 - Shared call/tool/token ledger, wall-time checks, and JSONL event records.
 - Frozen candidate snapshots and independent fixed-fit, causal-prefix evaluation.
 - Per-horizon MAE/MSE/RMSE, direction cross entropy/accuracy, zero-return comparison, abstention coverage, zero-return
@@ -130,29 +133,111 @@ previous counters. Time spent in other roles does not consume a role's own clock
 Single-agent mode receives the full shared allowance with the same closing policy.
 
 At 70% of role tokens the notice requests wrap-up. By default, at 80% of tokens or
-active time, or with only two calls/tools left, the runner enters **finish-only**
-mode. It also closes early if recent prompt usage suggests two final calls need
-the remaining tokens. This transition is permanent for that role, including
-revisions. Only `finish_stage` remains available; modeling, auditing, and single
-mode can also use `validate_candidate`; auditing/single can additionally run the
-fixed `audit_candidate` checks. Writes, script execution, and new searches
-are blocked, including attempts to call hidden tools. A blocked batch executes
+active time, or when remaining calls/tools reach the closing reserve, the runner
+enters **finish-only** mode. The reserve is at least two calls and expands to
+cover outstanding benchmark/validation/audit checks plus explicit handoff. Recent
+prompt usage also estimates the tokens needed for those calls. This transition
+is permanent, including revisions. Protocol `stage-v3-2026-12-01` exposes only
+`finish_stage` plus the current next check, in this order:
+
+1. `benchmark_fit` if current source lacks a successful runtime check.
+2. `validate_candidate` if current source lacks validation.
+3. `audit_candidate` for auditing/single if the current fixed audit is missing.
+4. Only `finish_stage` once all role-required checks are current.
+
+Before readiness, `finish_stage.status` offers only `revise`/`rejected`; completed
+is also blocked by controller hash gates even if a model ignores the schema.
+Missing candidate code, a failed current benchmark, or validation failure on
+unchanged source allows only honest
+revision/rejection while closing. Normal work may repair code and recheck it.
+Writes, source reads, script execution, and optional searches are blocked during
+closing, including attempts to call hidden tools. A blocked batch executes
 nothing and receives structured tool-error feedback, with matching results for
 every call ID. By default, `max_policy_corrections = 1` permits one corrective
 request within the same role/global allowances; a second violation fails the run.
+This is one cumulative correction pool per role, shared by normal-mode text-only
+responses, confirmed output truncation, and closing-policy violations across revisions.
+Text-only responses get guidance to continue with a tool or explicitly finish;
+they do not force stage completion. A truncated response executes no tools from
+its batch, and partial provider state is excluded from the next request. Recovery
+requests require a tool call and ask for shorter complete content within the
+unchanged output/role/global limits. Unconfirmed parsing failures, refusals,
+network failures and unknown usage are not retried. Chat adapter parse errors
+distinguish invalid tool JSON from invalid response schema without logging raw arguments.
 Rejected tool attempts still count toward the tool budget. An explicit valid
 handoff is required; incomplete checks are never automatically accepted. A revision
 target that is already finish-only is rejected immediately: revisiting it cannot
 reopen code editing or reset its counters.
 
-Once a finish-only `auditing`/`single` role has passed validation and the fixed
-audit on the current source, only `finish_stage` is offered. Its final request
-uses a small controller-evidence context instead of source previews and old
-tool exchanges. It identifies partial source reads explicitly and does not
-claim a complete code review. Input admission scales the previous observed
+All closing roles, including diagnosis and features, use a small controller-evidence context
+instead of source previews and old tool exchanges. It distinguishes pending
+checks from passed checks, preserves validation warnings, benchmark status,
+bounded handoff findings and the latest tool error. It identifies partial source
+reads explicitly and does not claim a complete code review. Input admission scales the previous observed
 token density for this compact view; actual usage is still charged against the
 same role/global limits. The agent must explicitly finish, reject or request
-revision. Source hashes are checked again before accepting completion.
+revision. Source hashes are checked again before accepting completion. Compact
+views retain pooled descriptive evidence and recent execution status, without
+source bulk or arbitrary output. Under protocol `stage-v5-2026-12-01`, closing
+admission requires `scheduling.finish_min_output_tokens` (default 256, at most
+`finish_output_tokens`). If the estimated remaining allowance cannot provide
+that output, the controller stops before calling the provider instead of sending
+an unusably short request. This estimate cannot guarantee tokenizer accuracy or
+that verbose output will fit the cap; no budgets or retry counts are increased.
+
+`benchmark_fit` runs fit in the configured executor with the same per-job timeout,
+on the development prefix through validation_end for walk-forward, or train_end
+for fixed-fit. It returns a source hash, counts and wall timing, never model state,
+stdout/stderr or raw rows. Protocol `stage-v6-2026-12-01` then transports the
+fitted state through JSON into a fresh predict worker and verifies complete
+prediction schema/probabilities on that same development prefix. A swallowed
+training error cannot pass if predict is broken. Run this preflight immediately
+after writing a minimal pipeline, leaving room for source repair before closing.
+A successful current-source preflight is required for
+completed modeling/auditing/single handoff and is attached to controller evidence.
+Source edits invalidate it. A failed recheck cannot reuse old approval. The
+public benchmark view marks `current_source=false` after edits, retaining old
+diagnostics as historical evidence and explicitly directing a fresh benchmark.
+An old failed benchmark does not establish that edited source still fails. The
+effective deadline also respects remaining role/global time; elapsed time counts
+against those budgets. `near_job_limit=true` at 50% of the effective deadline
+suggests optimization and runtime margin based on fit timing. fit_wall_seconds
+measures the fit portion; wall_seconds also includes the predict smoke check.
+Both jobs respect the normal per-job cap and remaining role/global time. This
+is not profiling or a guarantee of correctness on every future prefix.
+Agents see CPU, memory and per-job limits in task.json and can bound training
+samples or use more efficient feature/model code. No timeout or budget was raised.
+
+Protocol `stage-v2-2026-12-01` also requires current-source validation before
+modeling can finish as completed. Controller handoffs attach the validated hash
+and metrics; old summaries are marked `current_source=false` after edits. Final
+auditing/single completion requires `review.return_target`, `direction_target`,
+`validation_assessment` and `accept_warnings`. These document inspection of actual
+numeric-return and separate direction-label code paths. They are agent
+attestations, not automated proof of correct modeling. Development all-row MAE
+above twice zero or the best prior validated candidate on the fixed samples
+raises a warning. Acceptance requires an explicit reason and `accept_warnings=true`;
+otherwise revise/reject. Revalidating unchanged bad code cannot erase the prior
+best reference. Beating zero is not a completion requirement, and poor completed
+outcomes remain in the experiment. Compact finalization retains current metrics
+and warnings along with the structural-audit evidence.
+
+Protocol `stage-v4-2026-12-01` adds an explicit fit-state transport contract:
+every dictionary key, including keys inside nested lists/tuples, must be a string.
+Use `str(h)` to save and retrieve horizon models. The isolated fit worker checks
+keys before JSON serialization in benchmarks, validation, audit and final fitting.
+Invalid keys produce a fixed `non_string_model_state_key` repair hint, never key
+names or model values. Test predict after `json.loads(json.dumps(state))`.
+
+Validation also flags a horizon when every raw prediction is exactly zero and
+every probability exactly 0.5, before rounding and including abstained rows.
+The flag is `constant_output_warnings`, separate from severe MAE warnings.
+An intentional baseline remains valid; final single/auditing completion requires
+`review.accept_warnings=true` and a nonempty `constant_output_explanation`
+describing intentional baseline selection or an acknowledged model/default-path
+limitation. The controller preserves the flag and scores rather than claiming
+useful learned prediction. This explanation is an agent attestation, not proof
+that arbitrary model state is used correctly.
 
 For endpoints that support it, `scheduling.force_tool_choice = true` also sets the
 provider's API-level tool choice. Closing diagnosis/features and already-audited
@@ -307,6 +392,14 @@ package-loading incompatibility and insufficient validation diagnostics. None
 can be resumed, and arms from different protocol versions must not be pooled.
 
 ## Non-Agent Baselines
+
+The first local pilot suite completed on December 1 at
+`runs/dev-baseline-suite-20261201-01/`: clean, outlier and stale-quote scenarios,
+23 configurations per scenario, plus statistical and reliability analyses, with
+zero API calls. See [the development log](DEVELOPMENT_LOG.md) for aggregate
+results and limitations. This subset used four random configurations and excluded
+AR/random forest; it is not the full default sweep documented below. Results and
+the isolated dependency environment stay under git-ignored `runs/`.
 
 `eval/run_baselines.py` scores the proposal's non-agent baselines on exactly the
 rows an agent submission is scored on (same blocks, origins, labels, and
@@ -509,12 +602,132 @@ probabilities, so its candidate cross entropy remains unavailable. New live pair
 need a new frozen plan under the updated probability-output contract.
 Pair 05 was executed: single completed, while multi passed its fixed audit but
 failed to finalize after repeated oversized file reads exhausted its role's
-affordable-input allowance. Its failure is preserved. The next local plan is
-prepared at `runs/crsp-paired-06/`, with public pagination bounds and compact final
-handoffs (one single/multi pair; zero API calls during preparation). Execute it
-with `.venv/bin/python eval/run_comparison.py --execute-prepared runs/crsp-paired-06 --key-file key.txt`.
-Execution makes paid requests; plan 06 has not yet been run. Both arms must use
-the new protocol; do not substitute only the failed condition from plan 05.
+affordable-input allowance. Its failure is preserved; plan 06 remains an unexecuted
+standard-library-image snapshot. Pair 07 subsequently completed both workflows
+using the shared ML image. See `runs/crsp-paired-07-ml-acceptance/acceptance_review.json`
+and [the development log](DEVELOPMENT_LOG.md) for metrics, audit scope and static
+candidate-code limitations. Both submitted models still use hand-written
+ridge/logistic implementations, so the image upgrade does not itself demonstrate
+broad model search. The three-pair pilot `runs/crsp-paired-08-ml-pilot/` has now
+executed with the same frozen code/data and exact image ID as acceptance. Single
+completed 3/3 attempts; multi completed 1/3. Two multi failures involved stage
+submission and backend-response parsing. Its completed candidate incorrectly
+trained return regression on binary direction labels and had mean relative MAE
+15.940136 (zero baseline = 1), despite passing the fixed structural audit.
+Single's three-run mean was 1.009547. See the local `pilot_review.json` and
+[development log](DEVELOPMENT_LOG.md) for evidence and limitations. Only one pair
+completed both arms. Pause formal API expansion pending protocol and generated
+model review improvements; preserve failures and keep protocol versions separate.
+The v2 changes now pass 159 offline tests and the single/multi mock acceptance
+pair at `runs/protocol-v2-mock-acceptance-01/`. The live acceptance pair at
+`runs/crsp-paired-09-protocol-v2-acceptance/` has also completed both arms using
+the prior fixed image/data/budgets. Multi's stale-validation handoff was blocked
+and corrected before submission. Mean relative MAE was 0.999554 single / 0.997763
+multi; multi used 2.52x tokens. Both remain near the zero-return baseline. The
+local `acceptance_review.json` contains recomputed metrics and 27 passing artifact
+checks; the development log records candidate-code limitations. This is one v2
+acceptance pair, not repeated-run evidence; report it separately from pilot08.
+The completed plan cannot be executed again; further trials require a new plan.
+The subsequent three-pair v2 pilot `runs/crsp-paired-10-protocol-v2-pilot/` was
+interrupted after two failures: single's final fit exceeded the 120-second job
+cap, and multi exhausted corrections while attempting a stale-validation
+handoff. Repetition2 multi was manually interrupted; three arms never started.
+No test-scored pair is available. See its local `failure_review.json` and the
+development log before launching another paid batch; this plan cannot resume.
+
+The v3 closing phases and fit benchmark now pass **168 offline tests**, with both
+arms completed at `runs/protocol-v3-mock-acceptance-02/`. A server restart
+interrupted the earlier offline mock attempt01; its checkpoints and interruption
+note are retained. The live v3 pair at
+`runs/crsp-paired-11-protocol-v3-acceptance/` has also completed both arms with
+current benchmarks, validation and fixed audits and no policy corrections.
+Mean relative MAE was 1.000000 single / 1.000566 multi. Single's exact zero-forecast
+tie is a generated-code bug: it writes integer horizon keys in fit, JSON converts
+them to strings, and predict still looks up integers, emitting defaults for all
+rows. Multi remains near baseline; it used 0.929x single's tokens. See its local
+`acceptance_review.json` (30 passing artifact/metric checks) and the development
+log for evidence and limitations. Completion does not establish correct use of
+learned state. This is one acceptance pair; retain pilot10 and report versions
+separately. The executed plan cannot be rerun in place.
+
+The v4 state/constant-output changes pass **174 tests** with zero skips, and both
+workflows completed the offline pair at `runs/protocol-v4-mock-acceptance-01/`.
+The live v4 pair at `runs/crsp-paired-12-protocol-v4-acceptance/` subsequently
+failed both arms before independent scoring. Single rewrote its candidate after
+a feature-interface KeyError but never re-benchmarked it, then rejected using
+stale diagnostics. Multi failed in diagnosis after a blocked read and a closing
+request with only 14 output tokens. Neither failure came from the new state-key
+or constant-output checks. See local `failure_review.json` and the development
+log before further paid trials. The completed plan cannot resume; retain all
+outcomes and keep protocol versions separate.
+
+The deterministic controller follow-up is now implemented as v5: compact closing
+for all roles, a minimum closing-output allowance and explicit stale benchmark
+markers. **178 tests pass with zero skips**, including the 14-token ledger and
+edited-source diagnostic cases. Both mock arms completed at
+`runs/protocol-v5-mock-acceptance-01/`. No new live run or live plan was started
+or prepared during this follow-up. These changes do not guarantee agent coding
+success, reliable live completion or improved forecasts; preserve the v4 failures.
+A subsequent one-pair plan is now prepared at
+`runs/crsp-paired-13-protocol-v5-acceptance/`, with the same dataset, image and
+budgets. It was subsequently executed and interrupted. Single's feature helper
+unpacked observation lists incorrectly; fit hid the exception, and predict
+failed. It repeated validation 23 times on unchanged source while closing before
+rejecting. Multi completed all four agent stages and froze its audited submission;
+Ctrl-C interrupted independent local scoring about 43 seconds later. No test-scored
+pair exists. See local run_review.json and the development log. Recovering the
+frozen multi candidate's local evaluation needs no new LLM calls, but must retain
+the original interruption and record recovery separately. A quiet console during
+final scoring does not imply agent deadlock; this phase can take minutes.
+
+The v6 follow-up passes **184 tests with zero skips** and the full offline pair at
+`runs/protocol-v6-mock-acceptance-01/`. Its regression fixtures reproduce the
+hidden fit exception/predict failure and verify repair, validation, audit and
+test scoring. Failed validation on unchanged source now removes that check from
+closing tools; normal work can repair source and recheck. Final evaluation sets
+run.json status to evaluating and writes controller-only evaluation_progress.json;
+the comparison driver prints local phase/block/origin counts while retaining
+captured child output. It displays no test scores to agents.
+
+The real CRSP pair at `runs/crsp-paired-14-protocol-v6-full/` completed both arms
+and independent scoring with the same dataset, image, model and budgets, without
+policy corrections or backend/execution failures. Single produces varying
+forecasts; mean relative MAE was 1.000858 versus multi 1.000000 (zero baseline=1).
+Multi deliberately selected SHRINK=0.0 using validation, returning zero point
+forecasts while retaining varying model-derived direction probabilities.
+Single used 75,427 tokens and multi 436,350 (5.785x). Both remain near baseline;
+one pair does not establish stable architecture superiority. See local
+results_review.json (37 passing checks) and the development log for recomputed
+metrics, source review and limitations. Original failures and interrupted runs
+are preserved. This completed plan cannot rerun in place; further repetitions
+need a fresh plan with the same frozen v6 protocol. Wait for local scoring
+progress to finish before expecting Finished single/multi.
+
+The three-pair v6 stability pilot at
+`runs/crsp-paired-15-protocol-v6-pilot/` has now been executed with the same frozen
+framework, driver, data, image, model and budgets. Single completed 3/3 attempts;
+multi completed 1/3. The two multi failures requested self-revision into an
+already finish-only features role after failing agent-authored smoke checks.
+Static review found incorrect test expectations, including treating a valid
+rank of 0.0 as missing. Preserve these outcomes rather than replacing failed arms.
+
+Primary mean relative MAE (zero baseline=1, lower better) is 1.005158 / 1.004740 /
+0.992699 for the three single runs; the only completed multi scores 1.012035 in
+repetition 1. Only that repetition permits a complete paired accuracy comparison.
+Single's three-run mean is 1.000866, still near zero-return performance. Across
+all attempts, including failures, single used 354,778 tokens and multi 577,956.
+All completed candidates have varying forecasts/probabilities, full coverage and
+no evaluator fallback. No stable architecture advantage is established.
+
+Reproduce the offline review without API calls or executing submitted code:
+
+```bash
+.venv/bin/python runs/crsp-paired-15-protocol-v6-pilot/review_pilot.py
+```
+
+See the local `pilot_review.json` and development log for metric recomputation,
+failure evidence and original-artifact hash checks. Report this pilot separately
+from acceptance14; preserve frozen v6 and version any later protocol changes.
 
 Abstention excludes a row from served-error metrics. Fallback replaces the served
 prediction with zero. Compare `raw` against `zero_baseline` on all requested rows,

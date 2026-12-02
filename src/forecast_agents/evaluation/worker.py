@@ -12,6 +12,22 @@ import sys
 from pathlib import Path
 
 
+class ModelStateContractError(ValueError):
+    """Fixed diagnostics without model values or offending keys."""
+
+
+def validate_state_keys(value):
+    """Reject keys that JSON would silently coerce before state reaches predict."""
+    if isinstance(value, dict):
+        if any(not isinstance(key, str) for key in value):
+            raise ModelStateContractError("model_state_keys_must_be_strings")
+        for child in value.values():
+            validate_state_keys(child)
+    elif isinstance(value, (list, tuple)):
+        for child in value:
+            validate_state_keys(child)
+
+
 def main():
     root = Path(__file__).parent
     sys.path.insert(0, str(root / "solution"))
@@ -35,6 +51,7 @@ def main():
         result = module.features_at(payload["history"], payload["origin"])
     elif payload["operation"] == "fit":
         result = module.fit(payload["history"], payload["horizons"])
+        validate_state_keys(result)
     elif payload["operation"] == "predict":
         result = module.predict(payload["history"], payload["state"], payload["horizons"])
     else:

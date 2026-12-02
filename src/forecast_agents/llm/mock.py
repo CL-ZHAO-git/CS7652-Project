@@ -11,7 +11,13 @@ def _write(path, content):
 def _finish(artifacts):
     return "finish_stage", {"status": "completed", "artifacts": artifacts,
                             "findings": ["Deterministic fixture; not an LLM research conclusion"],
-                            "recommendations": [], "next_role": ""}
+                            "recommendations": [], "next_role": "",
+                            "review": {
+                                "return_target": "Fixture pipeline fit uses numeric forward returns from close ratios.",
+                                "direction_target": "Fixture pipeline direction uses 1 iff numeric return > 0, else 0.",
+                                "validation_assessment": "Deterministic fixture accepts current development validation; not a performance claim.",
+                                "constant_output_explanation": "Any constant-output fixture outcome is accepted as an uninformative baseline/known limitation; not evidence of useful learned prediction.",
+                                "accept_warnings": True}}
 
 
 class MockBackend:
@@ -29,7 +35,7 @@ class MockBackend:
             "features": [_write("solution/features.py", templates.FEATURES_CODE),
                          _finish(["solution/features.py"])],
             "modeling": [_write("solution/pipeline.py", templates.PIPELINE_CODE),
-                         ("validate_candidate", {}), _finish(["solution/pipeline.py"])],
+                         ("benchmark_fit", {}), ("validate_candidate", {}), _finish(["solution/pipeline.py"])],
             "auditing": [_write("audit.py", templates.AUDIT_CODE),
                          ("run_python", {"path": "audit.py"}),
                          ("validate_candidate", {}), ("audit_candidate", {}), _finish(["audit.json"])],

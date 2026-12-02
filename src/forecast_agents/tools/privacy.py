@@ -72,7 +72,7 @@ def execution_summary(recorded, owned_paths, known_keys=()):
                    "NameError", "AttributeError", "ImportError", "ModuleNotFoundError",
                    "FileNotFoundError", "PermissionError", "RuntimeError", "MemoryError",
                    "OverflowError", "ZeroDivisionError", "SyntaxError", "IndentationError",
-                   "TimeoutError", "StopIteration"}
+                   "TimeoutError", "StopIteration", "ModelStateContractError"}
         for line in reversed(recorded["stderr"].splitlines()):
             kind = line.partition(":")[0].strip()
             if kind in allowed:
@@ -80,6 +80,9 @@ def execution_summary(recorded, owned_paths, known_keys=()):
                 if kind == "TypeError":
                     result.update(safe_type_diagnostic(line.partition(":")[2].strip()))
                 message = line.partition(":")[2].strip()
+                if kind == "ModelStateContractError" and message == "model_state_keys_must_be_strings":
+                    result.update(diagnostic_code="non_string_model_state_key",
+                                  hint="Every fit-state dictionary key must be a string, including nested models. Use str(h) when saving and loading horizon models; test predict after json.loads(json.dumps(state)). No state values are disclosed.")
                 if kind == "ImportError" and message == "attempted relative import with no known parent package":
                     result.update(diagnostic_code="relative_import_without_package",
                                   hint="The module needs package-aware loading or a compatible local absolute import.")

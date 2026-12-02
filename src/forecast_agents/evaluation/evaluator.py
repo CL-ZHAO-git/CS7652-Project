@@ -196,7 +196,7 @@ def invoke_candidate(solution, executor, operation, history, horizons, state=Non
 
 
 def evaluate(panel: Panel, task: TaskSpec, solution: Path, executor, split="test",
-             timeout_seconds=10.0, wall_seconds=120.0, require_prob_up=False):
+             timeout_seconds=10.0, wall_seconds=120.0, require_prob_up=False, progress=None):
     """Fit each block at its cutoff; predict in fresh processes on strictly causal prefixes.
 
     Final labels remain in this controller. No per-origin workspace contains the
@@ -204,6 +204,13 @@ def evaluate(panel: Panel, task: TaskSpec, solution: Path, executor, split="test
     """
     started = time.monotonic()
     blocks = panel.blocks(task, split)
+    total_origins = sum(len(block.origins) for block in blocks)
+    completed_origins = 0
+
+    def notify(phase, block_index):
+        if progress is not None:
+            progress({"phase": phase, "block": block_index, "blocks": len(blocks),
+                      "origins_done": completed_origins, "origins_total": total_origins})
 
     def invoke(operation, history, state=None):
         remaining = wall_seconds - (time.monotonic() - started)
@@ -214,8 +221,10 @@ def evaluate(panel: Panel, task: TaskSpec, solution: Path, executor, split="test
 
     label_cutoff = task.validation_end if split == "validation" else panel.dates[-1]
     rows_by_block = []
-    for block in blocks:
+    for block_index, block in enumerate(blocks, 1):
+        notify("fit", block_index)
         state = invoke("fit", panel.history(block.fit_cutoff))
+        notify("predict", block_index)
         rows = []
         for origin in block.origins:
             predictions = invoke("predict", panel.history(origin), state)
@@ -226,5 +235,10 @@ def evaluate(panel: Panel, task: TaskSpec, solution: Path, executor, split="test
                                              prediction["horizon"], label_cutoff)}
                 row["effective_prediction"] = 0.0 if row["fallback"] else row["prediction"]
                 rows.append(row)
+            completed_origins += 1
+            if completed_origins == 1 or completed_origins % 50 == 0 or origin == block.origins[-1]:
+                notify("predict", block_index)
         rows_by_block.append(rows)
-    return _report(split, task, blocks, rows_by_block, started)
+    report = _report(split, task, blocks, rows_by_block, started)
+    notify("completed", len(blocks))
+    return report

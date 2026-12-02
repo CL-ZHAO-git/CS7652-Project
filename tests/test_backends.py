@@ -94,6 +94,33 @@ class BackendTests(unittest.TestCase):
             with self.assertRaises(BackendError) as caught:
                 backend.generate(request([Message("user", "start")]))
         self.assertEqual(caught.exception.usage.total, 10)
+        self.assertEqual(caught.exception.code, "invalid_tool_arguments")
+        self.assertNotIn("not JSON", str(caught.exception))
+
+    def test_truncated_batches_are_classified_before_parsing_or_retaining_native_calls(self):
+        raw = {"id": "truncated", "choices": [{"finish_reason": "length", "message": {
+            "tool_calls": [{"id": "complete", "function": {"name": "read", "arguments": "{}"}},
+                           {"id": "partial", "function": {"name": "read", "arguments": '{"secret'}}]}}],
+               "usage": {"prompt_tokens": 11, "completion_tokens": 100},
+               "stop_reason": "max_tokens", "content": [{"type": "tool_use", "id": "bad"}]}
+        for cls in (OpenAICompatibleBackend, AnthropicBackend):
+            with self.subTest(backend=cls.__name__), patch.dict("os.environ", {"TEST_MODEL_KEY": "fixture-only"}):
+                provider_raw = {**raw, "usage": {**raw['usage'], "input_tokens": 11, "output_tokens": 100}}
+                backend = cls("test", "http://localhost/v1", "TEST_MODEL_KEY", transport=lambda *a: provider_raw)
+                result = backend.generate(request([Message("user", "start")]))
+                self.assertEqual(result.stop_reason, "length")
+                self.assertEqual(result.usage.total, 111)
+                self.assertEqual(result.message.tool_calls, ())
+                self.assertEqual(result.message.native, {})
+
+    def test_invalid_response_schema_is_distinct_from_invalid_json(self):
+        with patch.dict("os.environ", {"TEST_MODEL_KEY": "fixture-only"}):
+            backend = OpenAICompatibleBackend("test", "http://localhost/v1", "TEST_MODEL_KEY",
+                transport=lambda *a: {"choices": [], "usage": {"prompt_tokens": 3, "completion_tokens": 7}})
+            with self.assertRaises(BackendError) as caught:
+                backend.generate(request([Message("user", "start")]))
+        self.assertEqual(caught.exception.code, "invalid_response_schema")
+        self.assertEqual(caught.exception.usage.total, 10)
 
     def test_missing_usage_stays_unknown(self):
         with patch.dict("os.environ", {"TEST_MODEL_KEY": "fixture-only"}):
