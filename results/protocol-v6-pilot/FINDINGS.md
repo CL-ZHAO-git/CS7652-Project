@@ -1,5 +1,8 @@
 # Preliminary Experimental Findings
 
+This document covers pilot15 only. For acceptance14 and all eight executed v6
+attempts, including intermediate evidence, see the [complete v6 archive](../protocol-v6/README.md).
+
 We compared a single coding agent with four sequential specialist roles
 (diagnosis, features, modeling and auditing) using DeepSeek Flash. The task was
 to predict 1-, 3- and 5-session cumulative returns for 30 CRSP stocks. Three fresh

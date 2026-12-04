@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "scope": "All eight executed v6 attempts: acceptance14 and pilot15, reported separately.",
+  "attempted": 8,
+  "completed": 6,
+  "failed": 2,
+  "total_observed_tokens": 1444511,
+  "batches": [
+    {
+      "batch": "acceptance14",
+      "original_run": "crsp-paired-14-protocol-v6-full",
+      "status": "completed",
+      "started": "2026-12-02T04:40:23.263312+00:00",
+      "ended": "2026-12-02T05:06:22.100390+00:00",
+      "runs": [
+        {
+          "output": "repeat-01/single",
+          "repetition": 1,
+          "mode": "single",
+          "status": "completed",
+          "candidate_hash": "6a10c318ac194c8b2f7ce4e1bef5247256a8302c9982cefa8b43d15ed76e6a81",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 8,
+            "tool_calls": 10,
+            "total_tokens": 75427,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 326.2037811400005
+          },
+          "mean_relative_mae": 1.0008583865041694
+        },
+        {
+          "output": "repeat-01/multi",
+          "repetition": 1,
+          "mode": "multi",
+          "status": "completed",
+          "candidate_hash": "ae7f5941376f41c54c2621b087ade50950badf0b2f2d05df6c3fda9e0b445171",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 41,
+            "tool_calls": 50,
+            "total_tokens": 436350,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 384.10623436899914
+          },
+          "mean_relative_mae": 1.0
+        }
+      ],
+      "verification_checks_passed": 37,
+      "original_artifacts_unchanged": true
+    },
+    {
+      "batch": "pilot15",
+      "original_run": "crsp-paired-15-protocol-v6-pilot",
+      "status": "completed_with_failures",
+      "started": "2026-12-02T05:18:51.535449+00:00",
+      "ended": "2026-12-02T06:01:47.396247+00:00",
+      "runs": [
+        {
+          "output": "repeat-01/single",
+          "repetition": 1,
+          "mode": "single",
+          "status": "completed",
+          "candidate_hash": "8ed80c24f37d1f579d797a9aa3021ff7704d86daa2c3fb270327e9f5a472276b",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 14,
+            "tool_calls": 15,
+            "total_tokens": 118744,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 209.29715456900158
+          },
+          "mean_relative_mae": 1.0051582646468031
+        },
+        {
+          "output": "repeat-01/multi",
+          "repetition": 1,
+          "mode": "multi",
+          "status": "completed",
+          "candidate_hash": "d7086405c559eb9ff7397fe9749024ea90ad61838dc0ee52549a2ef3dee89165",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 34,
+            "tool_calls": 42,
+            "total_tokens": 330301,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 213.23410341000272
+          },
+          "mean_relative_mae": 1.0120348693292391
+        },
+        {
+          "output": "repeat-02/multi",
+          "repetition": 2,
+          "mode": "multi",
+          "status": "failed",
+          "error": "Revision target features is already finish-only; code work cannot reopen",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 16,
+            "tool_calls": 19,
+            "total_tokens": 110064,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 48.30249450200063
+          },
+          "mean_relative_mae": null
+        },
+        {
+          "output": "repeat-02/single",
+          "repetition": 2,
+          "mode": "single",
+          "status": "completed",
+          "candidate_hash": "d2949edc6303a3dd5f1d4901e58eedec905001f4d094dd38cb97ed0019eac5ea",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 15,
+            "tool_calls": 17,
+            "total_tokens": 120627,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 179.7842820559963
+          },
+          "mean_relative_mae": 1.0047402090757227
+        },
+        {
+          "output": "repeat-03/single",
+          "repetition": 3,
+          "mode": "single",
+          "status": "completed",
+          "candidate_hash": "2441f8d1ada080a36f96d57e40f94264a626c6e3f2d5d60bbe93da4dd49bb0b3",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 11,
+            "tool_calls": 15,
+            "total_tokens": 115407,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 207.83997543000442
+          },
+          "mean_relative_mae": 0.992698754489635
+        },
+        {
+          "output": "repeat-03/multi",
+          "repetition": 3,
+          "mode": "multi",
+          "status": "failed",
+          "error": "Revision target features is already finish-only; code work cannot reopen",
+          "budget": {
+            "limits": {
+              "max_llm_calls": 80,
+              "max_total_tokens": 600000,
+              "max_tool_calls": 240,
+              "wall_seconds": 7200
+            },
+            "llm_calls": 18,
+            "tool_calls": 22,
+            "total_tokens": 137591,
+            "unknown_usage_calls": 0,
+            "elapsed_seconds": 64.97497573999863
+          },
+          "mean_relative_mae": null
+        }
+      ],
+      "verification_checks_passed": 80,
+      "original_artifacts_unchanged": true
+    }
+  ],
+  "accuracy_not_pooled": true,
+  "omissions": [
+    "Restricted observations and per-observation predictions",
+    "Runtime/fitted model state",
+    "API message bodies, arbitrary stdout/stderr and free-form agent prose",
+    "Credentials and absolute local dataset paths"
+  ],
+  "curve_policy": "At most ten pooled coverage points per horizon; no risk thresholds."
+}

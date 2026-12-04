@@ -1,0 +1,26 @@
+{
+  "candidate_hash": "6a10c318ac194c8b2f7ce4e1bef5247256a8302c9982cefa8b43d15ed76e6a81",
+  "passed": true,
+  "scope": "Sampled development feature causality and prediction contract; not exhaustive proof or statistical superiority",
+  "elapsed_seconds": 60.41708262699831,
+  "probes": [
+    {
+      "origin": "2008-05-05",
+      "fit_cutoff": "2007-12-31",
+      "future_rows_changed": 27690,
+      "feature_prefix_invariant": true,
+      "feature_future_perturbation_invariant": true,
+      "prediction_schema_valid": true,
+      "prediction_repeatable": true
+    },
+    {
+      "origin": "2011-08-29",
+      "fit_cutoff": "2010-12-31",
+      "future_rows_changed": 2580,
+      "feature_prefix_invariant": true,
+      "feature_future_perturbation_invariant": true,
+      "prediction_schema_valid": true,
+      "prediction_repeatable": true
+    }
+  ]
+}

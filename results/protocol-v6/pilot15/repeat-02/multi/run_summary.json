@@ -1,0 +1,67 @@
+{
+  "status": "failed",
+  "mode": "multi",
+  "backend": "openai_compatible",
+  "llm_data_access": "summaries_only",
+  "mock": false,
+  "python": "3.13.3 (main, Jun  3 2025, 17:04:17) [GCC 13.3.0]",
+  "started": "2026-12-02T05:38:39.930688+00:00",
+  "error_type": "RuntimeError",
+  "error": "Revision target features is already finish-only; code work cannot reopen",
+  "budget": {
+    "limits": {
+      "max_llm_calls": 80,
+      "max_total_tokens": 600000,
+      "max_tool_calls": 240,
+      "wall_seconds": 7200
+    },
+    "llm_calls": 16,
+    "tool_calls": 19,
+    "total_tokens": 110064,
+    "unknown_usage_calls": 0,
+    "elapsed_seconds": 48.30249450200063
+  },
+  "stage_budgets": {
+    "diagnosis": {
+      "role": "diagnosis",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 12,
+        "max_total_tokens": 90000,
+        "max_tool_calls": 36,
+        "wall_seconds": 1080.0
+      },
+      "llm_calls": 6,
+      "tool_calls": 8,
+      "total_tokens": 35528,
+      "elapsed_seconds": 19.521720549004385,
+      "finish_only": false,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    },
+    "features": {
+      "role": "features",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 12,
+        "max_total_tokens": 90000,
+        "max_tool_calls": 36,
+        "wall_seconds": 1080.0
+      },
+      "llm_calls": 10,
+      "tool_calls": 11,
+      "total_tokens": 74536,
+      "elapsed_seconds": 28.45915461199911,
+      "finish_only": true,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    }
+  },
+  "repetition": 2,
+  "execution": {
+    "mode": "docker",
+    "resolved_image": "sha256:9bb821fbc7def8e4e53595ddc892d750c830256966c2f467a28a06cfdc4ca78a"
+  },
+  "mean_relative_mae": null,
+  "metrics": null
+}

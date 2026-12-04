@@ -1,0 +1,260 @@
+{
+  "status": "completed",
+  "mode": "multi",
+  "backend": "openai_compatible",
+  "llm_data_access": "summaries_only",
+  "mock": false,
+  "python": "3.13.3 (main, Jun  3 2025, 17:04:17) [GCC 13.3.0]",
+  "started": "2026-12-02T05:29:00.744714+00:00",
+  "candidate_hash": "d7086405c559eb9ff7397fe9749024ea90ad61838dc0ee52549a2ef3dee89165",
+  "budget": {
+    "limits": {
+      "max_llm_calls": 80,
+      "max_total_tokens": 600000,
+      "max_tool_calls": 240,
+      "wall_seconds": 7200
+    },
+    "llm_calls": 34,
+    "tool_calls": 42,
+    "total_tokens": 330301,
+    "unknown_usage_calls": 0,
+    "elapsed_seconds": 213.23410341000272
+  },
+  "stage_budgets": {
+    "diagnosis": {
+      "role": "diagnosis",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 12,
+        "max_total_tokens": 90000,
+        "max_tool_calls": 36,
+        "wall_seconds": 1080.0
+      },
+      "llm_calls": 8,
+      "tool_calls": 10,
+      "total_tokens": 54487,
+      "elapsed_seconds": 24.182764051998674,
+      "finish_only": false,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    },
+    "features": {
+      "role": "features",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 12,
+        "max_total_tokens": 90000,
+        "max_tool_calls": 36,
+        "wall_seconds": 1080.0
+      },
+      "llm_calls": 6,
+      "tool_calls": 8,
+      "total_tokens": 43624,
+      "elapsed_seconds": 20.814166381001996,
+      "finish_only": false,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    },
+    "modeling": {
+      "role": "modeling",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 36,
+        "max_total_tokens": 270000,
+        "max_tool_calls": 108,
+        "wall_seconds": 3240.0
+      },
+      "llm_calls": 9,
+      "tool_calls": 11,
+      "total_tokens": 101490,
+      "elapsed_seconds": 148.29412366100587,
+      "finish_only": false,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    },
+    "auditing": {
+      "role": "auditing",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 20,
+        "max_total_tokens": 150000,
+        "max_tool_calls": 60,
+        "wall_seconds": 1800.0
+      },
+      "llm_calls": 11,
+      "tool_calls": 13,
+      "total_tokens": 130700,
+      "elapsed_seconds": 19.616364857000008,
+      "finish_only": true,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    }
+  },
+  "repetition": 1,
+  "execution": {
+    "mode": "docker",
+    "resolved_image": "sha256:9bb821fbc7def8e4e53595ddc892d750c830256966c2f467a28a06cfdc4ca78a"
+  },
+  "mean_relative_mae": 1.0120348693292391,
+  "metrics": {
+    "1": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.00865975004013026,
+        "mse": 0.00014804588601701458,
+        "rmse": 0.01216741081812456
+      },
+      "raw": {
+        "mae": 0.00865975004013026,
+        "mse": 0.00014804588601701458,
+        "rmse": 0.01216741081812456
+      },
+      "zero_baseline": {
+        "mae": 0.008541989007565644,
+        "mse": 0.00014516255422194037,
+        "rmse": 0.012048342384823748
+      },
+      "zero_baseline_served": {
+        "mae": 0.008541989007565644,
+        "mse": 0.00014516255422194037,
+        "rmse": 0.012048342384823748
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6941703704791322,
+          "accuracy": 0.4931909212283044
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6941703704791322,
+          "accuracy": 0.4931909212283044
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.522340898976413
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.522340898976413
+        }
+      }
+    },
+    "3": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.015395469850169501,
+        "mse": 0.0004466479444534904,
+        "rmse": 0.021134047043893187
+      },
+      "raw": {
+        "mae": 0.015395469850169501,
+        "mse": 0.0004466479444534904,
+        "rmse": 0.021134047043893187
+      },
+      "zero_baseline": {
+        "mae": 0.015129702305687137,
+        "mse": 0.0004359163462799329,
+        "rmse": 0.02087860977842952
+      },
+      "zero_baseline_served": {
+        "mae": 0.015129702305687137,
+        "mse": 0.0004359163462799329,
+        "rmse": 0.02087860977842952
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6903676838459888,
+          "accuracy": 0.5488206497552292
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6903676838459888,
+          "accuracy": 0.5488206497552292
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5634178905206942
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5634178905206942
+        }
+      }
+    },
+    "5": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.019937269210225803,
+        "mse": 0.0007207921495100916,
+        "rmse": 0.026847572506841128
+      },
+      "raw": {
+        "mae": 0.019937269210225803,
+        "mse": 0.0007207921495100916,
+        "rmse": 0.026847572506841128
+      },
+      "zero_baseline": {
+        "mae": 0.019842965041486384,
+        "mse": 0.0007162296900346243,
+        "rmse": 0.026762467936171812
+      },
+      "zero_baseline_served": {
+        "mae": 0.019842965041486384,
+        "mse": 0.0007162296900346243,
+        "rmse": 0.026762467936171812
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6851614433032228,
+          "accuracy": 0.571562082777036
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6851614433032228,
+          "accuracy": 0.571562082777036
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5823319982198487
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5823319982198487
+        }
+      }
+    }
+  }
+}

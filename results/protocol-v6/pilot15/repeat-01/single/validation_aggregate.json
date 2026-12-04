@@ -1,0 +1,1030 @@
+{
+  "split": "validation",
+  "protocol": "walk_forward_year",
+  "fit_cutoff": "2007-12-31",
+  "elapsed_seconds": 129.78504316400358,
+  "origin_count": 203,
+  "origin_range": [
+    "2008-01-02",
+    "2011-12-21"
+  ],
+  "prediction_row_count": 18270,
+  "metrics": {
+    "1": {
+      "count": 6090,
+      "coverage": 1.0,
+      "served_count": 6090,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.015938350995329868,
+        "mse": 0.0007971587614207807,
+        "rmse": 0.02823400009599739
+      },
+      "raw": {
+        "mae": 0.015938350995329868,
+        "mse": 0.0007971587614207807,
+        "rmse": 0.02823400009599739
+      },
+      "zero_baseline": {
+        "mae": 0.015758565681444993,
+        "mse": 0.0007705620223101805,
+        "rmse": 0.02775899894286861
+      },
+      "zero_baseline_served": {
+        "mae": 0.015758565681444993,
+        "mse": 0.0007705620223101805,
+        "rmse": 0.02775899894286861
+      },
+      "direction": {
+        "raw": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6930616206558897,
+          "accuracy": 0.5165845648604269
+        },
+        "served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6930616206558897,
+          "accuracy": 0.5165845648604269
+        },
+        "half_probability_baseline": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5008210180623974
+        },
+        "half_probability_baseline_served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5008210180623974
+        }
+      },
+      "risk_coverage_coarse": [
+        {
+          "coverage": 0.1,
+          "mae": 0.00658151150109492,
+          "mse": 8.229008292082106e-05,
+          "rmse": 0.009071388147401755
+        },
+        {
+          "coverage": 0.2,
+          "mae": 0.007253285922349354,
+          "mse": 9.412504509501954e-05,
+          "rmse": 0.009701806280019177
+        },
+        {
+          "coverage": 0.3,
+          "mae": 0.0077606990923972784,
+          "mse": 0.00011132375654419589,
+          "rmse": 0.010551007371061585
+        },
+        {
+          "coverage": 0.4,
+          "mae": 0.008246865296826441,
+          "mse": 0.0001234479575736114,
+          "rmse": 0.011110713639258795
+        },
+        {
+          "coverage": 0.5,
+          "mae": 0.009025911645702992,
+          "mse": 0.00015664308753050404,
+          "rmse": 0.012515713624500364
+        },
+        {
+          "coverage": 0.6,
+          "mae": 0.009573014629102506,
+          "mse": 0.0001787175005035126,
+          "rmse": 0.013368526489614053
+        },
+        {
+          "coverage": 0.7,
+          "mae": 0.010230156356367141,
+          "mse": 0.00020234402877072623,
+          "rmse": 0.01422476814470894
+        },
+        {
+          "coverage": 0.8,
+          "mae": 0.01108872896841912,
+          "mse": 0.00024536848089055284,
+          "rmse": 0.01566424211031459
+        },
+        {
+          "coverage": 0.9,
+          "mae": 0.012415359100888283,
+          "mse": 0.00033023348855989174,
+          "rmse": 0.01817232754932322
+        },
+        {
+          "coverage": 1.0,
+          "mae": 0.015938350995329857,
+          "mse": 0.0007971587614207808,
+          "rmse": 0.028234000095997393
+        }
+      ]
+    },
+    "3": {
+      "count": 6090,
+      "coverage": 1.0,
+      "served_count": 6090,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.028376103581307918,
+        "mse": 0.002359268595146448,
+        "rmse": 0.048572302757296244
+      },
+      "raw": {
+        "mae": 0.028376103581307918,
+        "mse": 0.002359268595146448,
+        "rmse": 0.048572302757296244
+      },
+      "zero_baseline": {
+        "mae": 0.02794397354274863,
+        "mse": 0.002313130624403504,
+        "rmse": 0.04809501662754161
+      },
+      "zero_baseline_served": {
+        "mae": 0.02794397354274863,
+        "mse": 0.002313130624403504,
+        "rmse": 0.04809501662754161
+      },
+      "direction": {
+        "raw": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6929058652262914,
+          "accuracy": 0.5252873563218391
+        },
+        "served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6929058652262914,
+          "accuracy": 0.5252873563218391
+        },
+        "half_probability_baseline": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5169129720853859
+        },
+        "half_probability_baseline_served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5169129720853859
+        }
+      },
+      "risk_coverage_coarse": [
+        {
+          "coverage": 0.1,
+          "mae": 0.013608806706359089,
+          "mse": 0.0003068546825021804,
+          "rmse": 0.017517268123259985
+        },
+        {
+          "coverage": 0.2,
+          "mae": 0.014412898833359031,
+          "mse": 0.00037503353470280334,
+          "rmse": 0.019365782573983508
+        },
+        {
+          "coverage": 0.3,
+          "mae": 0.014979832741948253,
+          "mse": 0.00040587275284225137,
+          "rmse": 0.020146283846959254
+        },
+        {
+          "coverage": 0.4,
+          "mae": 0.016306973284131436,
+          "mse": 0.0005084366675437231,
+          "rmse": 0.022548540253056807
+        },
+        {
+          "coverage": 0.5,
+          "mae": 0.017509213225635558,
+          "mse": 0.0005799092762765736,
+          "rmse": 0.02408130553513604
+        },
+        {
+          "coverage": 0.6,
+          "mae": 0.01873038270473765,
+          "mse": 0.0006663741020467173,
+          "rmse": 0.02581422286350525
+        },
+        {
+          "coverage": 0.7,
+          "mae": 0.01961050082593876,
+          "mse": 0.0007222320201813578,
+          "rmse": 0.02687437478679937
+        },
+        {
+          "coverage": 0.8,
+          "mae": 0.021002294950636862,
+          "mse": 0.0008331085727452118,
+          "rmse": 0.02886362022936852
+        },
+        {
+          "coverage": 0.9,
+          "mae": 0.02301760678709378,
+          "mse": 0.0010453305890869105,
+          "rmse": 0.03233157263553554
+        },
+        {
+          "coverage": 1.0,
+          "mae": 0.028376103581307925,
+          "mse": 0.0023592685951464468,
+          "rmse": 0.04857230275729623
+        }
+      ]
+    },
+    "5": {
+      "count": 6090,
+      "coverage": 1.0,
+      "served_count": 6090,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.03794500574748659,
+        "mse": 0.004390909857693885,
+        "rmse": 0.06626394085544479
+      },
+      "raw": {
+        "mae": 0.03794500574748659,
+        "mse": 0.004390909857693885,
+        "rmse": 0.06626394085544479
+      },
+      "zero_baseline": {
+        "mae": 0.037541611126808414,
+        "mse": 0.004267872523734632,
+        "rmse": 0.06532895624250117
+      },
+      "zero_baseline_served": {
+        "mae": 0.037541611126808414,
+        "mse": 0.004267872523734632,
+        "rmse": 0.06532895624250117
+      },
+      "direction": {
+        "raw": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6908842305863511,
+          "accuracy": 0.5285714285714286
+        },
+        "served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6908842305863511,
+          "accuracy": 0.5285714285714286
+        },
+        "half_probability_baseline": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5216748768472906
+        },
+        "half_probability_baseline_served": {
+          "count": 6090,
+          "probability_count": 6090,
+          "cross_entropy": 0.6931471805600142,
+          "accuracy": 0.5216748768472906
+        }
+      },
+      "risk_coverage_coarse": [
+        {
+          "coverage": 0.1,
+          "mae": 0.018949146033298055,
+          "mse": 0.0006799485765367563,
+          "rmse": 0.026075823602271057
+        },
+        {
+          "coverage": 0.2,
+          "mae": 0.0202102533122055,
+          "mse": 0.0007579288201080802,
+          "rmse": 0.02753050708047493
+        },
+        {
+          "coverage": 0.3,
+          "mae": 0.021278124948987575,
+          "mse": 0.000835340754222184,
+          "rmse": 0.028902262095244102
+        },
+        {
+          "coverage": 0.4,
+          "mae": 0.022318039404773837,
+          "mse": 0.0009441339476411585,
+          "rmse": 0.03072676272634588
+        },
+        {
+          "coverage": 0.5,
+          "mae": 0.02365845852585992,
+          "mse": 0.0010588243219341708,
+          "rmse": 0.03253958085062207
+        },
+        {
+          "coverage": 0.6,
+          "mae": 0.02508755094633874,
+          "mse": 0.0011731746035176724,
+          "rmse": 0.03425163650860601
+        },
+        {
+          "coverage": 0.7,
+          "mae": 0.026713061095323003,
+          "mse": 0.0013343531833373001,
+          "rmse": 0.03652879936895408
+        },
+        {
+          "coverage": 0.8,
+          "mae": 0.028438279763611487,
+          "mse": 0.0015584011506802268,
+          "rmse": 0.03947658990693379
+        },
+        {
+          "coverage": 0.9,
+          "mae": 0.030901273739445827,
+          "mse": 0.0018832021637005573,
+          "rmse": 0.04339587726617077
+        },
+        {
+          "coverage": 1.0,
+          "mae": 0.0379450057474866,
+          "mse": 0.0043909098576938865,
+          "rmse": 0.0662639408554448
+        }
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "fit_cutoff": "2007-12-31",
+      "first_origin": "2008-01-02",
+      "last_origin": "2008-12-29",
+      "origins": 51,
+      "metrics": {
+        "1": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.02187912413835209,
+            "mse": 0.001400525486942761,
+            "rmse": 0.03742359532357575
+          },
+          "raw": {
+            "mae": 0.02187912413835209,
+            "mse": 0.001400525486942761,
+            "rmse": 0.03742359532357575
+          },
+          "zero_baseline": {
+            "mae": 0.02201436928104575,
+            "mse": 0.0014263601659732026,
+            "rmse": 0.037767183717788685
+          },
+          "zero_baseline_served": {
+            "mae": 0.02201436928104575,
+            "mse": 0.0014263601659732026,
+            "rmse": 0.037767183717788685
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.690294085462839,
+              "accuracy": 0.5045751633986928
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.690294085462839,
+              "accuracy": 0.5045751633986928
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.4745098039215686
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.4745098039215686
+            }
+          }
+        },
+        "3": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.03609983665432965,
+            "mse": 0.0037616976693230983,
+            "rmse": 0.06133268027180207
+          },
+          "raw": {
+            "mae": 0.03609983665432965,
+            "mse": 0.0037616976693230983,
+            "rmse": 0.06133268027180207
+          },
+          "zero_baseline": {
+            "mae": 0.03650854619768197,
+            "mse": 0.003959493074001847,
+            "rmse": 0.06292450296984353
+          },
+          "zero_baseline_served": {
+            "mae": 0.03650854619768197,
+            "mse": 0.003959493074001847,
+            "rmse": 0.06292450296984353
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.69023047820742,
+              "accuracy": 0.5176470588235295
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.69023047820742,
+              "accuracy": 0.5176470588235295
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.503921568627451
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.503921568627451
+            }
+          }
+        },
+        "5": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.0472703790637701,
+            "mse": 0.0060512347916701174,
+            "rmse": 0.07778968306703735
+          },
+          "raw": {
+            "mae": 0.0472703790637701,
+            "mse": 0.0060512347916701174,
+            "rmse": 0.07778968306703735
+          },
+          "zero_baseline": {
+            "mae": 0.04804444865669071,
+            "mse": 0.00628014658243626,
+            "rmse": 0.07924737587097923
+          },
+          "zero_baseline_served": {
+            "mae": 0.04804444865669071,
+            "mse": 0.00628014658243626,
+            "rmse": 0.07924737587097923
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6828957340471257,
+              "accuracy": 0.550326797385621
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6828957340471257,
+              "accuracy": 0.550326797385621
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.4647058823529412
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.4647058823529412
+            }
+          }
+        }
+      }
+    },
+    {
+      "fit_cutoff": "2008-12-31",
+      "first_origin": "2009-01-02",
+      "last_origin": "2009-12-30",
+      "origins": 51,
+      "metrics": {
+        "1": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.01870899493568616,
+            "mse": 0.0011994022175893528,
+            "rmse": 0.03463238683067271
+          },
+          "raw": {
+            "mae": 0.01870899493568616,
+            "mse": 0.0011994022175893528,
+            "rmse": 0.03463238683067271
+          },
+          "zero_baseline": {
+            "mae": 0.017854138562091504,
+            "mse": 0.0010629853055424835,
+            "rmse": 0.03260345542335173
+          },
+          "zero_baseline_served": {
+            "mae": 0.017854138562091504,
+            "mse": 0.0010629853055424835,
+            "rmse": 0.03260345542335173
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6966449035798573,
+              "accuracy": 0.4947712418300654
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6966449035798573,
+              "accuracy": 0.4947712418300654
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.5104575163398692
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.5104575163398692
+            }
+          }
+        },
+        "3": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.03558207800899892,
+            "mse": 0.003940522917288015,
+            "rmse": 0.06277358455025502
+          },
+          "raw": {
+            "mae": 0.03558207800899892,
+            "mse": 0.003940522917288015,
+            "rmse": 0.06277358455025502
+          },
+          "zero_baseline": {
+            "mae": 0.03393109152774719,
+            "mse": 0.0035678186159125392,
+            "rmse": 0.05973121977586377
+          },
+          "zero_baseline_served": {
+            "mae": 0.03393109152774719,
+            "mse": 0.0035678186159125392,
+            "rmse": 0.05973121977586377
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6969908546426631,
+              "accuracy": 0.5228758169934641
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6969908546426631,
+              "accuracy": 0.5228758169934641
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.48627450980392156
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.48627450980392156
+            }
+          }
+        },
+        "5": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.04529128715146258,
+            "mse": 0.007967829214378488,
+            "rmse": 0.08926269777672244
+          },
+          "raw": {
+            "mae": 0.04529128715146258,
+            "mse": 0.007967829214378488,
+            "rmse": 0.08926269777672244
+          },
+          "zero_baseline": {
+            "mae": 0.04428146746443651,
+            "mse": 0.0073306557319161745,
+            "rmse": 0.08561924860635121
+          },
+          "zero_baseline_served": {
+            "mae": 0.04428146746443651,
+            "mse": 0.0073306557319161745,
+            "rmse": 0.08561924860635121
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6950696473499303,
+              "accuracy": 0.5254901960784314
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6950696473499303,
+              "accuracy": 0.5254901960784314
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.530718954248366
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.530718954248366
+            }
+          }
+        }
+      }
+    },
+    {
+      "fit_cutoff": "2009-12-31",
+      "first_origin": "2010-01-04",
+      "last_origin": "2010-12-30",
+      "origins": 51,
+      "metrics": {
+        "1": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.010114755059235675,
+            "mse": 0.0002143981276316002,
+            "rmse": 0.014642340237530345
+          },
+          "raw": {
+            "mae": 0.010114755059235675,
+            "mse": 0.0002143981276316002,
+            "rmse": 0.014642340237530345
+          },
+          "zero_baseline": {
+            "mae": 0.00994916862745098,
+            "mse": 0.00021121708355163393,
+            "rmse": 0.01453330944938674
+          },
+          "zero_baseline_served": {
+            "mae": 0.00994916862745098,
+            "mse": 0.00021121708355163393,
+            "rmse": 0.01453330944938674
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.692419934658493,
+              "accuracy": 0.545751633986928
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.692419934658493,
+              "accuracy": 0.545751633986928
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.530718954248366
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.530718954248366
+            }
+          }
+        },
+        "3": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.02054663732222239,
+            "mse": 0.0008332166672831597,
+            "rmse": 0.028865492673487488
+          },
+          "raw": {
+            "mae": 0.02054663732222239,
+            "mse": 0.0008332166672831597,
+            "rmse": 0.028865492673487488
+          },
+          "zero_baseline": {
+            "mae": 0.019962157791821585,
+            "mse": 0.0008145997586640295,
+            "rmse": 0.02854119406514082
+          },
+          "zero_baseline_served": {
+            "mae": 0.019962157791821585,
+            "mse": 0.0008145997586640295,
+            "rmse": 0.02854119406514082
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6918371583787547,
+              "accuracy": 0.5339869281045752
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6918371583787547,
+              "accuracy": 0.5339869281045752
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.545751633986928
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.545751633986928
+            }
+          }
+        },
+        "5": {
+          "count": 1530,
+          "coverage": 1.0,
+          "served_count": 1530,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.02763152652577675,
+            "mse": 0.001489293439076419,
+            "rmse": 0.03859136482526135
+          },
+          "raw": {
+            "mae": 0.02763152652577675,
+            "mse": 0.001489293439076419,
+            "rmse": 0.03859136482526135
+          },
+          "zero_baseline": {
+            "mae": 0.02671005898720892,
+            "mse": 0.00145015669390632,
+            "rmse": 0.038080922965525926
+          },
+          "zero_baseline_served": {
+            "mae": 0.02671005898720892,
+            "mse": 0.00145015669390632,
+            "rmse": 0.038080922965525926
+          },
+          "direction": {
+            "raw": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6919365316612609,
+              "accuracy": 0.534640522875817
+            },
+            "served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6919365316612609,
+              "accuracy": 0.534640522875817
+            },
+            "half_probability_baseline": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.5660130718954248
+            },
+            "half_probability_baseline_served": {
+              "count": 1530,
+              "probability_count": 1530,
+              "cross_entropy": 0.6931471805599176,
+              "accuracy": 0.5660130718954248
+            }
+          }
+        }
+      }
+    },
+    {
+      "fit_cutoff": "2010-12-31",
+      "first_origin": "2011-01-03",
+      "last_origin": "2011-12-21",
+      "origins": 50,
+      "metrics": {
+        "1": {
+          "count": 1500,
+          "coverage": 1.0,
+          "served_count": 1500,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.012992773425099862,
+            "mse": 0.00036585222256138117,
+            "rmse": 0.019127263854544937
+          },
+          "raw": {
+            "mae": 0.012992773425099862,
+            "mse": 0.00036585222256138117,
+            "rmse": 0.019127263854544937
+          },
+          "zero_baseline": {
+            "mae": 0.013165746666666669,
+            "mse": 0.0003739080044106667,
+            "rmse": 0.019336700970193098
+          },
+          "zero_baseline_served": {
+            "mae": 0.013165746666666669,
+            "mse": 0.0003739080044106667,
+            "rmse": 0.019336700970193098
+          },
+          "direction": {
+            "raw": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6928840776877052,
+              "accuracy": 0.5213333333333333
+            },
+            "served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6928840776877052,
+              "accuracy": 0.5213333333333333
+            },
+            "half_probability_baseline": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.48733333333333334
+            },
+            "half_probability_baseline_served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.48733333333333334
+            }
+          }
+        },
+        "3": {
+          "count": 1500,
+          "coverage": 1.0,
+          "served_count": 1500,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.021133857514848156,
+            "mse": 0.0008724844973224204,
+            "rmse": 0.029537848556088517
+          },
+          "raw": {
+            "mae": 0.021133857514848156,
+            "mse": 0.0008724844973224204,
+            "rmse": 0.029537848556088517
+          },
+          "zero_baseline": {
+            "mae": 0.02124270115596368,
+            "mse": 0.0008825606575282432,
+            "rmse": 0.029707922470752532
+          },
+          "zero_baseline_served": {
+            "mae": 0.02124270115596368,
+            "mse": 0.0008825606575282432,
+            "rmse": 0.029707922470752532
+          },
+          "direction": {
+            "raw": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6925581517653242,
+              "accuracy": 0.5266666666666666
+            },
+            "served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6925581517653242,
+              "accuracy": 0.5266666666666666
+            },
+            "half_probability_baseline": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.532
+            },
+            "half_probability_baseline_served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.532
+            }
+          }
+        },
+        "5": {
+          "count": 1500,
+          "coverage": 1.0,
+          "served_count": 1500,
+          "abstained_count": 0,
+          "fallback_rate": 0.0,
+          "served": {
+            "mae": 0.031459666738965955,
+            "mse": 0.0020085694282096483,
+            "rmse": 0.04481706626062942
+          },
+          "raw": {
+            "mae": 0.031459666738965955,
+            "mse": 0.0020085694282096483,
+            "rmse": 0.04481706626062942
+          },
+          "zero_baseline": {
+            "mae": 0.031002246564339284,
+            "mse": 0.001965384257938676,
+            "rmse": 0.04433265453295884
+          },
+          "zero_baseline_served": {
+            "mae": 0.031002246564339284,
+            "mse": 0.001965384257938676,
+            "rmse": 0.04433265453295884
+          },
+          "direction": {
+            "raw": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6936900248611008,
+              "accuracy": 0.5033333333333333
+            },
+            "served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6936900248611008,
+              "accuracy": 0.5033333333333333
+            },
+            "half_probability_baseline": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.5253333333333333
+            },
+            "half_probability_baseline_served": {
+              "count": 1500,
+              "probability_count": 1500,
+              "cross_entropy": 0.6931471805599182,
+              "accuracy": 0.5253333333333333
+            }
+          }
+        }
+      }
+    }
+  ],
+  "row_records_omitted": true
+}

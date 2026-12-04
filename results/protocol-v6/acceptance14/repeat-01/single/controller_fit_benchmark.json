@@ -1,0 +1,18 @@
+{
+  "scope": "development_only",
+  "fit_cutoff": "2011-12-30",
+  "rows": 52890,
+  "sessions": 1763,
+  "job_limit_seconds": 120,
+  "effective_limit_seconds": 120,
+  "budget_limited": false,
+  "future_runtime_guaranteed": false,
+  "fit_wall_seconds": 50.33413403099985,
+  "passed": true,
+  "timed_out": false,
+  "prediction_smoke_passed": true,
+  "candidate_hash": "6a10c318ac194c8b2f7ce4e1bef5247256a8302c9982cefa8b43d15ed76e6a81",
+  "wall_seconds": 50.70350929500273,
+  "near_job_limit": false,
+  "timing_scope": "Includes isolated fit, JSON transport and predict-schema smoke check; fit_wall_seconds measures the fit portion. Not a CPU profile or forecast-quality guarantee."
+}

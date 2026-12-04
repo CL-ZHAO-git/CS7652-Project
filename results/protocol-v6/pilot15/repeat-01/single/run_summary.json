@@ -1,0 +1,209 @@
+{
+  "status": "completed",
+  "mode": "single",
+  "backend": "openai_compatible",
+  "llm_data_access": "summaries_only",
+  "mock": false,
+  "python": "3.13.3 (main, Jun  3 2025, 17:04:17) [GCC 13.3.0]",
+  "started": "2026-12-02T05:18:51.617845+00:00",
+  "candidate_hash": "8ed80c24f37d1f579d797a9aa3021ff7704d86daa2c3fb270327e9f5a472276b",
+  "budget": {
+    "limits": {
+      "max_llm_calls": 80,
+      "max_total_tokens": 600000,
+      "max_tool_calls": 240,
+      "wall_seconds": 7200
+    },
+    "llm_calls": 14,
+    "tool_calls": 15,
+    "total_tokens": 118744,
+    "unknown_usage_calls": 0,
+    "elapsed_seconds": 209.29715456900158
+  },
+  "stage_budgets": {
+    "single": {
+      "role": "single",
+      "enforced": true,
+      "limits": {
+        "max_llm_calls": 80,
+        "max_total_tokens": 600000,
+        "max_tool_calls": 240,
+        "wall_seconds": 7200.0
+      },
+      "llm_calls": 14,
+      "tool_calls": 15,
+      "total_tokens": 118744,
+      "elapsed_seconds": 208.97920021400205,
+      "finish_only": false,
+      "policy_corrections": 0,
+      "essential_calls_remaining": 1
+    }
+  },
+  "repetition": 1,
+  "execution": {
+    "mode": "docker",
+    "resolved_image": "sha256:9bb821fbc7def8e4e53595ddc892d750c830256966c2f467a28a06cfdc4ca78a"
+  },
+  "mean_relative_mae": 1.0051582646468031,
+  "metrics": {
+    "1": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.008560473950475848,
+        "mse": 0.0001458488354708006,
+        "rmse": 0.012076789120904638
+      },
+      "raw": {
+        "mae": 0.008560473950475848,
+        "mse": 0.0001458488354708006,
+        "rmse": 0.012076789120904638
+      },
+      "zero_baseline": {
+        "mae": 0.008541989007565644,
+        "mse": 0.00014516255422194037,
+        "rmse": 0.012048342384823748
+      },
+      "zero_baseline_served": {
+        "mae": 0.008541989007565644,
+        "mse": 0.00014516255422194037,
+        "rmse": 0.012048342384823748
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6927141027635441,
+          "accuracy": 0.5118825100133512
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6927141027635441,
+          "accuracy": 0.5118825100133512
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.522340898976413
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.522340898976413
+        }
+      }
+    },
+    "3": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.0152153866036945,
+        "mse": 0.00043850929983696446,
+        "rmse": 0.020940613645186342
+      },
+      "raw": {
+        "mae": 0.0152153866036945,
+        "mse": 0.00043850929983696446,
+        "rmse": 0.020940613645186342
+      },
+      "zero_baseline": {
+        "mae": 0.015129702305687137,
+        "mse": 0.0004359163462799329,
+        "rmse": 0.02087860977842952
+      },
+      "zero_baseline_served": {
+        "mae": 0.015129702305687137,
+        "mse": 0.0004359163462799329,
+        "rmse": 0.02087860977842952
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.692188460677948,
+          "accuracy": 0.5146862483311081
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.692188460677948,
+          "accuracy": 0.5146862483311081
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5634178905206942
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5634178905206942
+        }
+      }
+    },
+    "5": {
+      "count": 22470,
+      "coverage": 1.0,
+      "served_count": 22470,
+      "abstained_count": 0,
+      "fallback_rate": 0.0,
+      "served": {
+        "mae": 0.01999471347922722,
+        "mse": 0.0007227263853057251,
+        "rmse": 0.026883570918048164
+      },
+      "raw": {
+        "mae": 0.01999471347922722,
+        "mse": 0.0007227263853057251,
+        "rmse": 0.026883570918048164
+      },
+      "zero_baseline": {
+        "mae": 0.019842965041486384,
+        "mse": 0.0007162296900346243,
+        "rmse": 0.026762467936171812
+      },
+      "zero_baseline_served": {
+        "mae": 0.019842965041486384,
+        "mse": 0.0007162296900346243,
+        "rmse": 0.026762467936171812
+      },
+      "direction": {
+        "raw": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6914634287103091,
+          "accuracy": 0.5205607476635514
+        },
+        "served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6914634287103091,
+          "accuracy": 0.5205607476635514
+        },
+        "half_probability_baseline": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5823319982198487
+        },
+        "half_probability_baseline_served": {
+          "count": 22470,
+          "probability_count": 22470,
+          "cross_entropy": 0.6931471805600896,
+          "accuracy": 0.5823319982198487
+        }
+      }
+    }
+  }
+}

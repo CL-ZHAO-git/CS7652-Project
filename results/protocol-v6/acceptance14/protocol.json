@@ -1,0 +1,25 @@
+{
+  "created": "2026-12-02T04:33:52.877146+00:00",
+  "python": "3.13.3 (main, Jun  3 2025, 17:04:17) [GCC 13.3.0]",
+  "framework_sha256": "3769259d720d4a4c8f829964fc9845319e21e080337734d3c1a03211706b55a3",
+  "driver_sha256": "31ae76b23cf13efa97ebc3cdac270f2d2e422f7332fe2880827b3ea1cd92ff81",
+  "config_sha256": "a5492b43c32b7901faf2a02f149ca3b293ff77910c68bba11639b15d848f7e36",
+  "repetitions": 1,
+  "orders": [
+    [
+      "single",
+      "multi"
+    ]
+  ],
+  "model_image_note": "Image is resolved once before execution; provider aliases are not immutable model-weight versions.",
+  "dataset": {
+    "source": "json",
+    "seed": 7,
+    "sha256": "ff8d078c3cff1748e17753f527934bce83f3fbc7faed3476e152ccd047cc8a4d",
+    "snapshot": "private/panel.json"
+  },
+  "config_path_redacted": true,
+  "original_protocol_sha256": "550a2a81b20c41cb3dfc064ce4195828e6bf633ed9246ae500cc55a1d028007a",
+  "original_execution_config_sha256": "a5492b43c32b7901faf2a02f149ca3b293ff77910c68bba11639b15d848f7e36",
+  "resolved_image": "sha256:9bb821fbc7def8e4e53595ddc892d750c830256966c2f467a28a06cfdc4ca78a"
+}

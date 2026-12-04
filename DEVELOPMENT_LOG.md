@@ -1,6 +1,6 @@
 # Development Progress and Next Steps
 
-Updated December 2, 2026.
+Updated December 4, 2026.
 
 The initial experimental framework is implemented and runs end to end with
 synthetic data and a deterministic MockBackend. Both single-agent and four-role
@@ -17,6 +17,22 @@ Both arms are slightly worse than zero-return forecasts on test MAE; no
 multi-agent advantage has been established.
 
 ## Current Handoff Summary
+
+The complete shareable archive of all executed v6 attempts is now available at
+[`results/protocol-v6/`](results/protocol-v6/README.md): acceptance14 (two completed
+arms) and pilot15 (four completed arms and two feature-stage failures). Batches
+remain separate. It includes all recorded intermediate validation/preflight
+results, per-stage decisions and budget use, sanitized event timelines, yearly
+test/validation metrics, audits and exact generated-source histories. Independent
+offline reviews passed 37 and 80 checks respectively. Restricted row-level data,
+predictions/targets, fitted state, message bodies and arbitrary execution output
+remain local. The earlier `results/protocol-v6-pilot/summary.json` deliberately
+covers pilot15 only; the new archive is the complete eight-attempt inventory.
+This publication adds evidence and an offline exporter without changing v6
+runtime behavior, rerunning agent experiments or modifying `report/` drafts.
+The archive also passed 64 export checks: complete event/call/token accounting,
+source-history replay to intermediate controller hashes, snapshot equality,
+absence of restricted payload fields and deterministic independent re-export.
 
 The framework supports single-agent and sequential four-role AutoML, generic LLM
 backends, shared/role budgets, local code generation, Docker execution, immutable

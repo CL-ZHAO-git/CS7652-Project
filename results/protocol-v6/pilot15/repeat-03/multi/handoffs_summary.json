@@ -1,0 +1,30 @@
+[
+  {
+    "finished": true,
+    "next_role": "",
+    "status": "completed",
+    "artifacts": [
+      "diagnose/diag.py",
+      "diagnose/diag2.py",
+      "diagnose/REPORT.md"
+    ],
+    "agent_prose_omitted": true,
+    "review_fields_present": [],
+    "controller_evidence": {},
+    "role": "diagnosis"
+  },
+  {
+    "finished": true,
+    "next_role": "features",
+    "status": "revise",
+    "artifacts": [
+      "solution/features.py",
+      "checks/feature_smoke.py",
+      "checks/diag_features.py"
+    ],
+    "agent_prose_omitted": true,
+    "review_fields_present": [],
+    "controller_evidence": {},
+    "role": "features"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "source_artifact_sha256": {
+    "baseline_report.json": "d5303b3602b7ad9ecd98a1ed472ede0e8e6803fadfeeb34193d69d0635f89182",
+    "controller_console.json": "88b0f04f26c115e083a749f3436404d36a9ad348bbb00e61f7018870b7365985",
+    "evaluation_progress.json": "79a366edd8e9a24cec1e2e78645925b8d192430663f8d720a64bcbb836936994",
+    "events.jsonl": "632e30857d1a528dc2589de05b782e99d8377b37849227577c9fc332f2b13eea",
+    "handoffs.json": "07686516591e2a45b2830c68bc99c27902cd1705b30e9af9d8896f2e30ba07a2",
+    "private/panel.json": "ada37646a6302fa99fb5723f39dd9997d6115f0ffeb0297ed7129b24e122d32a",
+    "run.json": "d278985e1807c5c8869b94aaec799c412d49c1f1cb692bc3073db6a3fd0ba9a9",
+    "submission/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "submission/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43",
+    "test_report.json": "7ffb58279c4e596e4291a8cd9c733e2e112614a5c0424934eee532c20bb1653e",
+    "validation_snapshots/1/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "validation_snapshots/1/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43",
+    "workspace/PIPELINE_CONTRACT.md": "ef2472f6a74d96474a067c66420e223ccdd61b8d40927ef99f7d678933207058",
+    "workspace/controller_audit.json": "9893264cdecd7f4196e7e7f97df24933717ed046eb6739e0f8e8fd4aff5d55c6",
+    "workspace/controller_fit_benchmark.json": "117eeebdcf170d17d7773aab54d097d881dcc1f254b45fde812479f4320e435b",
+    "workspace/data/history.json": "df0badd60dfcc2aae6031e994a1dd406be575d5e97f00fa3743e23871b93e7af",
+    "workspace/reports/summary.md": "6899a0aa654a741e18de4c447c4c28ba876ba77b2c8a353670b57b800b9d4ff4",
+    "workspace/solution/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "workspace/solution/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43",
+    "workspace/task.json": "e16d0ad0ca8fb16193923ce83490e025367d0f20b7bed842e98d4714f3c807d4",
+    "workspace/validation.json": "e4d882603159b33c1207a150e9a20cacfaac9c893c7c5ace68a22a9549e418d3"
+  },
+  "copied_source_sha256": {
+    "submission/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "submission/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43",
+    "validation_snapshots/1/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "validation_snapshots/1/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43",
+    "workspace/solution/features.py": "633594fd196fdaf5ae7bbbcb19e1b6780400b5697db52bd0f051d312455cb17f",
+    "workspace/solution/pipeline.py": "35c421482c5854439394ee0a914de2d04b12ad75ea9ee1cbc18971ae675dad43"
+  },
+  "trace": {
+    "events": 87,
+    "by_type": {
+      "run_started": 1,
+      "stage_started": 1,
+      "model_request": 11,
+      "model_response": 11,
+      "tool_started": 15,
+      "tool_result": 15,
+      "candidate_execution_failure": 1,
+      "fit_benchmark": 2,
+      "validation": 1,
+      "candidate_audit": 1,
+      "stage_finished": 1,
+      "stage_budget": 1,
+      "submission_frozen": 1,
+      "evaluation_progress": 24,
+      "run_completed": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "finished": true,
+    "next_role": "",
+    "status": "completed",
+    "artifacts": [
+      "diag/check.py",
+      "diag/summary.md"
+    ],
+    "agent_prose_omitted": true,
+    "review_fields_present": [],
+    "controller_evidence": {},
+    "role": "diagnosis"
+  },
+  {
+    "finished": true,
+    "next_role": "features",
+    "status": "revise",
+    "artifacts": [
+      "smoke/smoke_check.py",
+      "smoke/probe.py"
+    ],
+    "agent_prose_omitted": true,
+    "review_fields_present": [],
+    "controller_evidence": {},
+    "role": "features"
+  }
+]

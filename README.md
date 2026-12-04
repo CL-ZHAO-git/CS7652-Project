@@ -6,8 +6,9 @@ stocks and predicts each stock's next **1, 3, and 5 trading-session cumulative
 returns**. See [PROJECT_DESIGN.md](PROJECT_DESIGN.md) for the research decisions.
 For the current team handoff, verified progress, and prioritized next steps, see
 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
-For the frozen v6 pilot's findings and shareable aggregate results, see
-[Preliminary Experimental Findings](results/protocol-v6-pilot/FINDINGS.md).
+For all eight executed v6 attempts and their shareable intermediate evidence, see
+[Executed V6 Experiments](results/protocol-v6/README.md). The three-pair pilot's
+concise findings remain in [Preliminary Experimental Findings](results/protocol-v6-pilot/FINDINGS.md).
 
 ## Implemented Scope
 
